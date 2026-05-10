@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLONDERAX SHOP</title>
+
+    <link rel="icon" type="image/png" href="https://cdn.discordapp.com/attachments/1445810237033549907/1503118826756243556/6a19a36f44ceb32e.png?ex=6a022ffe&is=6a00de7e&hm=aa36907af0684f02ae0dcae3cfbe1606503387a405529728b8fbc2eccbf11f8e&">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700;800&family=Noto+Sans+Thai:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { 
+            --p: #ff1f1f; 
+            --bg: #050505; 
+            --glass: rgba(20,20,20,0.8); 
+            --t: all .4s cubic-bezier(.16,1,.3,1); 
+            --red-glow: rgba(255, 31, 31, 0.4);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { background: var(--bg); color: #fff; font-family: 'Noto Sans Thai', sans-serif; overflow-x: hidden; }
+        
+        body::before { 
+            content: ""; position: fixed; inset: 0; z-index: -1; 
+            background: 
+                radial-gradient(circle at 80% 10%, rgba(255,31,31,0.2), transparent 40%),
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px) 0 0/40px 40px,
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px) 0 0/40px 40px; 
+        }
+
+        .container { width: 92%; max-width: 1200px; margin: auto; padding: 50px 0; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 80px; }
+        
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid var(--p); filter: drop-shadow(0 0 8px var(--red-glow)); flex-shrink: 0; }
+        .logo-text { font-family: 'Oxanium'; font-size: 2.2rem; font-weight: 800; letter-spacing: 3px; background: linear-gradient(#fff, var(--p)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px var(--red-glow)); }
+        
+        .discord-btn { text-decoration: none; color: #fff; font-weight: 700; padding: 10px 22px; border-radius: 12px; background: linear-gradient(135deg, var(--p), #7a0000); border: 1px solid rgba(255,255,255,0.1); transition: var(--t); box-shadow: 0 10px 20px rgba(255, 31, 31, 0.2); display: flex; align-items: center; gap: 8px; font-size: 14px; }
+        .discord-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 15px 25px var(--red-glow); }
+
+        .section-title { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 12px; margin: 40px 0 25px; }
+        .section-title i { color: var(--p); filter: drop-shadow(0 0 8px var(--red-glow)); }
+        .section-title::before { content: ""; width: 5px; height: 24px; background: var(--p); border-radius: 10px; box-shadow: 0 0 12px var(--p); }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .card { background: var(--glass); border-radius: 25px; padding: 25px; border: 1px solid rgba(255,255,255,0.05); transition: var(--t); backdrop-filter: blur(15px); animation: slideUp .6s ease forwards; opacity: 0; }
+        .card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.15); box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .status { font-size: 10px; font-weight: 800; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .stock-box { background: rgba(255,255,255,0.03); border-radius: 18px; padding: 18px; margin: 18px 0; border: 1px solid rgba(255,255,255,0.02); }
+        .stock-value { font-family: 'Oxanium'; font-size: 3rem; font-weight: 800; background: linear-gradient(#fff, var(--p)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .price-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 15px; background: rgba(255,255,255,0.02); margin-top: 8px; transition: .3s; }
+        .price-item:hover { background: rgba(255,31,31,0.1); transform: translateX(5px); }
+        .price { font-size: 17px; font-weight: 800; color: var(--p); }
+
+        .credit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+        .credit-card { border-radius: 25px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid rgba(255,255,255,0.1); transition: var(--t); position: relative; cursor: pointer; }
+        .credit-card:hover { transform: translateY(-8px); border-color: var(--p); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        .credit-card img { width: 100%; height: 100%; object-fit: cover; transition: .6s; }
+        .credit-card:hover img { transform: scale(1.1); }
+        
+        .credit-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(0,0,0,0.9)); display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; }
+        .credit-overlay h4 { font-size: 1rem; color: #fff; margin-bottom: 2px; }
+
+        .popup { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: .3s; z-index: 99; backdrop-filter: blur(10px); }
+        .popup.active { opacity: 1; pointer-events: all; }
+        .popup img { max-width: 90%; max-height: 80vh; border-radius: 20px; border: 2px solid var(--p); transform: scale(.9); transition: .4s; }
+        .popup.active img { transform: scale(1); }
+        
+        footer { text-align: center; padding: 50px 0; opacity: 0.3; font-size: 11px; letter-spacing: 1px; }
+        
+        @media(max-width:768px) { .navbar { flex-direction: column; gap: 20px; } .logo-text { font-size: 1.8rem; } .logo-img { width: 45px; height: 45px; } .grid { grid-template-columns: 1fr; } .credit-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://cdn.discordapp.com/attachments/1445810237033549907/1503115667811864716/content.png?ex=6a022d0d&is=6a00db8d&hm=dd25c4f1306a899b41f92501aebf51efc3bfc14a4103420dc87b66e864618715&" class="logo-img">
+            <span class="logo-text">BLONDERAX SHOP</span>
+        </div>
+        <a href="https://discord.gg/EFybSyeE" target="_blank" class="discord-btn">
+            <i class="fab fa-discord"></i> Order on Discord
+        </a>
+    </nav>
+
+    <h2 class="section-title"><i class="fas fa-layer-group"></i> สถานะเงินเขียว</h2>
+    <div class="grid" id="serverGrid"></div>
+
+    <h2 class="section-title"><i class="fas fa-history"></i> ประวัติการซื้อขาย</h2>
+    <div class="credit-grid" id="creditGrid"></div>
+
+    <footer>© 2026 BLONDERAX SHOP • PREMIUM GAMING EXPERIENCE</footer>
+</div>
+
+<div class="popup" id="p" onclick="this.classList.remove('active')">
+    <img id="pi">
+</div>
+
+<script>
+    const API = "https://raw.githubusercontent.com/immeawq/blonderax-data/refs/heads/main/data.json";
+
+    async function fetchData() {
+        try {
+            const { servers, credits } = await (await fetch(API)).json();
+            
+            document.getElementById('serverGrid').innerHTML = servers.map((s, i) => {
+                const isInStock = s.status === 'Online';
+                const statusText = isInStock ? 'In Stock' : 'Pre-Order';
+                const statusColor = isInStock ? '#00ff88' : '#ffcc00';
+
+                return `
+                <div class="card" style="animation-delay: ${i * 0.1}s">
+                    <div class="server-top" style="display:flex; justify-content:space-between; align-items:center;">
+                        <img src="${s.icon}" style="height:45px; object-fit:contain;">
+                        <span class="status" style="color:${statusColor}; background:${statusColor}15; border:1px solid ${statusColor}30">
+                            ● ${statusText}
+                        </span>
+                    </div>
+                    <div style="margin:18px 0 10px; font-size:1.3rem; font-weight:800">${s.name}</div>
+                    <div class="stock-box">
+                        <div style="font-size:10px; color:#999; letter-spacing:1px; margin-bottom:5px">คงเหลือปัจจุบัน</div>
+                        <div class="stock-value">${s.stock}</div>
+                    </div>
+                    <div class="price-list">${s.prices.map(p => `
+                        <div class="price-item">
+                            <div><div style="font-weight:800; font-size:14px">${p.title}</div><div style="font-size:11px; color:#666">${p.desc}</div></div>
+                            <div class="price">${p.price}</div>
+                        </div>`).join('')}
+                    </div>
+                </div>`;
+            }).join('');
+            
+            document.getElementById('creditGrid').innerHTML = credits.map(c => `
+                <div class="credit-card" onclick="openImg('${c.image}')">
+                    <img src="${c.image}" loading="lazy">
+                    <div class="credit-overlay">
+                        <h4>${c.title || ''}</h4>
+                        <p style="font-size:10px; opacity:0.7">${c.desc || ''}</p>
+                    </div>
+                </div>`).join('');
+
+        } catch(e) { console.error("Error loading data:", e) }
+    }
+
+    const openImg = s => { 
+        document.getElementById('pi').src = s; 
+        document.getElementById('p').classList.add('active'); 
+    }
+
+    fetchData();
+</script>
+
+</body>
+</html>
