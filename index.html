@@ -4,17 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BLONDERAX SHOP</title>
+    <!-- TITLE -->
+    <title id="siteTitle">BLONDERAX SHOP</title>
 
-    <!-- TAB LOGO -->
-    <link rel="icon" type="image/png" sizes="32x32"
-    href="https://cdn.discordapp.com/attachments/1445810237033549907/1503118826756243556/6a19a36f44ceb32e.png?ex=6a02d8be&is=6a01873e&hm=365cf59430fad507d3133726e2301001da0bb4a0c8a2784b405e60bd516f08a2&">
-
-    <link rel="shortcut icon"
-    href="https://cdn.discordapp.com/attachments/1445810237033549907/1503115667811864716/content.png">
-
-    <link rel="apple-touch-icon"
-    href="https://cdn.discordapp.com/attachments/1445810237033549907/1503115667811864716/content.png">
+    <!-- FAVICON -->
+    <link id="favicon" rel="icon" type="image/png" sizes="32x32">
+    <link id="shortcutIcon" rel="shortcut icon">
+    <link id="appleIcon" rel="apple-touch-icon">
 
     <!-- FONT -->
     <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700;800&family=Noto+Sans+Thai:wght@400;700;800&display=swap" rel="stylesheet">
@@ -455,9 +451,7 @@
 
             <a href="#" class="logo">
 
-                <img
-                src="https://cdn.discordapp.com/attachments/1445810237033549907/1503115667811864716/content.png?ex=6a02d5cd&is=6a01844d&hm=3c8d58040be18da9624d7532f58a05a1cf643121e3a6652f385243b1399c3438&"
-                class="logo-img">
+                <img id="siteLogo" class="logo-img">
 
                 <span class="logo-text">
                     BLONDERAX SHOP
@@ -493,7 +487,7 @@
 
         <!-- DISCORD -->
 
-        <a href="https://discord.gg/EFybSyeE"
+        <a id="discordBtn"
         target="_blank"
         class="discord-btn">
 
@@ -557,15 +551,42 @@
 
         try{
 
-            const { servers, credits } =
+            const data =
             await (await fetch(API)).json();
+
+            const {
+                site,
+                servers,
+                credits
+            } = data;
+
+            // SITE
+
+            document.title =
+            site.title;
+
+            document.getElementById("siteLogo").src =
+            site.logo;
+
+            document.getElementById("favicon").href =
+            site.favicon;
+
+            document.getElementById("shortcutIcon").href =
+            site.favicon;
+
+            document.getElementById("appleIcon").href =
+            site.favicon;
+
+            document.getElementById("discordBtn").href =
+            site.discord;
 
             // SERVER
 
             document.getElementById('serverGrid').innerHTML =
             servers.map((s, i) => {
 
-                const isInStock = s.status === 'Online';
+                const isInStock =
+                s.status === 'Online';
 
                 const statusText =
                 isInStock ? 'In Stock' : 'Pre-Order';
