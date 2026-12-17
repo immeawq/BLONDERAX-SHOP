@@ -1,775 +1,1500 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070507">
+<title>Blonderax Shop</title>
+<meta name="description" content="Blonderax Shop ร้านขายเงินเขียว FiveM ดูเครดิตลูกค้าและหลักฐานการซื้อขาย สอบถามประเทศที่เปิดรับและเรทล่าสุดผ่าน Ticket ใน Discord เท่านั้น">
 
-    <!-- TITLE -->
-    <title id="siteTitle">BLONDERAX SHOP</title>
+<!-- Open Graph / สำหรับแสดงพรีวิวเมื่อแชร์ลิงก์ใน Discord, LINE, Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="Blonderax Shop">
+<meta property="og:description" content="ดูเครดิตลูกค้าและหลักฐานการซื้อขาย สอบถามประเทศและเรทราคาล่าสุดผ่าน Ticket ใน Discord เท่านั้น">
+<!-- หากอัปขึ้นเว็บจริงและมีลิงก์รูปปก ให้นำเครื่องหมายคอมเมนต์ออกและใส่ URL จริง
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/Blonderax.png">
+<meta name="twitter:card" content="summary_large_image">
+-->
 
-    <!-- FAVICON -->
-    <link id="favicon" rel="icon" type="image/png" sizes="32x32">
-    <link id="shortcutIcon" rel="shortcut icon">
-    <link id="appleIcon" rel="apple-touch-icon">
+<!-- Favicon โทนดำ–แดงเข้ากับแบรนด์ Blonderax -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%237f1d1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d0608'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' font-weight='900' fill='%23ef4444'%3EB%3C/text%3E%3C/svg%3E">
 
-    <!-- FONT -->
-    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700;800&family=Noto+Sans+Thai:wght@400;700;800&display=swap" rel="stylesheet">
+<!-- โหลดธีมที่เลือกไว้ก่อนหน้าเพื่อลดอาการหน้าจอกระพริบ -->
+<script>
+try {
+  const savedTheme = localStorage.getItem("blonderax-theme");
+  const isDark = savedTheme !== "light";
+  document.documentElement.classList.toggle("dark", isDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", isDark ? "#070507" : "#faf6f6");
+} catch (_) {}
+</script>
 
-    <!-- ICON -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-
-        :root{
-            --p:#ff1f1f;
-            --bg:#050505;
-            --glass:rgba(20,20,20,.8);
-            --t:all .35s cubic-bezier(.16,1,.3,1);
-            --red-glow:rgba(255,31,31,.4);
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Prompt', 'sans-serif'] },
+      colors: {
+        obsidian: {
+          bg: '#070507',
+          card: '#120a0d',
+          border: '#2d171c'
+        },
+        crimson: {
+          bright: '#ff4d5a',
+          core: '#dc2626',
+          deep: '#65100f'
         }
-
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
-
-        body{
-            background:var(--bg);
-            color:#fff;
-            font-family:'Noto Sans Thai',sans-serif;
-            overflow-x:hidden;
-        }
-
-        body::before{
-            content:"";
-            position:fixed;
-            inset:0;
-            z-index:-1;
-
-            background:
-            radial-gradient(circle at 80% 10%, rgba(255,31,31,.18), transparent 40%),
-            linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px) 0 0/40px 40px,
-            linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px) 0 0/40px 40px;
-        }
-
-        .container{
-            width:92%;
-            max-width:1200px;
-            margin:auto;
-            padding:40px 0;
-        }
-
-        /* NAVBAR */
-
-        .navbar{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            margin-bottom:70px;
-            gap:20px;
-            flex-wrap:wrap;
-        }
-
-        .nav-left{
-            display:flex;
-            align-items:center;
-            gap:25px;
-            flex-wrap:wrap;
-        }
-
-        .logo{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            text-decoration:none;
-        }
-
-        .logo-img{
-            width:55px;
-            height:55px;
-            border-radius:50%;
-            object-fit:cover;
-            border:2px solid var(--p);
-            filter:drop-shadow(0 0 8px var(--red-glow));
-        }
-
-        .logo-text{
-            font-family:'Oxanium';
-            font-size:2.2rem;
-            font-weight:800;
-            letter-spacing:3px;
-
-            background:linear-gradient(#fff,var(--p));
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-
-            filter:drop-shadow(0 0 10px var(--red-glow));
-        }
-
-        .nav-menu{
-            display:flex;
-            align-items:center;
-            gap:12px;
-        }
-
-        .nav-link{
-            text-decoration:none;
-            color:#bbb;
-            font-weight:700;
-            font-size:14px;
-
-            padding:10px 18px;
-            border-radius:12px;
-
-            transition:var(--t);
-
-            background:rgba(255,255,255,.03);
-            border:1px solid rgba(255,255,255,.05);
-        }
-
-        .nav-link:hover,
-        .nav-link.active{
-            color:#fff;
-            background:rgba(255,31,31,.15);
-            border-color:rgba(255,31,31,.35);
-            box-shadow:0 0 20px rgba(255,31,31,.15);
-        }
-
-        .discord-btn{
-            text-decoration:none;
-            color:#fff;
-            font-weight:700;
-
-            padding:11px 22px;
-            border-radius:12px;
-
-            background:linear-gradient(135deg,var(--p),#7a0000);
-
-            border:1px solid rgba(255,255,255,.08);
-
-            transition:var(--t);
-
-            display:flex;
-            align-items:center;
-            gap:8px;
-
-            font-size:14px;
-
-            box-shadow:0 10px 20px rgba(255,31,31,.2);
-        }
-
-        .discord-btn:hover{
-            transform:translateY(-3px);
-            box-shadow:0 15px 30px rgba(255,31,31,.35);
-        }
-
-        /* PAGE */
-
-        .page{
-            display:none;
-        }
-
-        .page.active{
-            display:block;
-            animation:fade .4s ease;
-        }
-
-        @keyframes fade{
-            from{
-                opacity:0;
-                transform:translateY(10px);
-            }
-
-            to{
-                opacity:1;
-                transform:translateY(0);
-            }
-        }
-
-        .section-title{
-            font-size:1.5rem;
-            font-weight:800;
-
-            display:flex;
-            align-items:center;
-            gap:12px;
-
-            margin-bottom:25px;
-        }
-
-        .section-title::before{
-            content:"";
-            width:5px;
-            height:24px;
-
-            border-radius:10px;
-
-            background:var(--p);
-            box-shadow:0 0 10px var(--p);
-        }
-
-        .section-title i{
-            color:var(--p);
-        }
-
-        /* SERVER */
-
-        .grid{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-            gap:25px;
-        }
-
-        .card{
-            background:var(--glass);
-
-            border-radius:25px;
-            padding:25px;
-
-            border:1px solid rgba(255,255,255,.05);
-
-            backdrop-filter:blur(15px);
-
-            transition:var(--t);
-
-            animation:slideUp .6s ease forwards;
-            opacity:0;
-        }
-
-        .card:hover{
-            transform:translateY(-8px);
-            border-color:rgba(255,255,255,.15);
-
-            box-shadow:0 25px 50px rgba(0,0,0,.6);
-        }
-
-        @keyframes slideUp{
-            from{
-                transform:translateY(20px);
-                opacity:0;
-            }
-
-            to{
-                transform:translateY(0);
-                opacity:1;
-            }
-        }
-
-        .status{
-            font-size:10px;
-            font-weight:800;
-
-            padding:5px 12px;
-            border-radius:20px;
-
-            text-transform:uppercase;
-        }
-
-        .stock-box{
-            background:rgba(255,255,255,.03);
-
-            border-radius:18px;
-            padding:18px;
-
-            margin:18px 0;
-        }
-
-        .stock-value{
-            font-family:'Oxanium';
-            font-size:3rem;
-            font-weight:800;
-
-            background:linear-gradient(#fff,var(--p));
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-        }
-
-        .price-item{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-
-            padding:12px;
-            border-radius:15px;
-
-            background:rgba(255,255,255,.02);
-
-            margin-top:8px;
-
-            transition:.3s;
-        }
-
-        .price-item:hover{
-            background:rgba(255,31,31,.08);
-            transform:translateX(5px);
-        }
-
-        .price{
-            color:var(--p);
-            font-size:17px;
-            font-weight:800;
-        }
-
-        /* CREDIT */
-
-        .credit-grid{
-            display:grid;
-            grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
-            gap:20px;
-        }
-
-        .credit-card{
-            border-radius:25px;
-            overflow:hidden;
-
-            aspect-ratio:4/5;
-
-            position:relative;
-            cursor:pointer;
-
-            border:1px solid rgba(255,255,255,.08);
-
-            transition:var(--t);
-        }
-
-        .credit-card:hover{
-            transform:translateY(-8px);
-            border-color:var(--p);
-
-            box-shadow:0 15px 30px rgba(0,0,0,.5);
-        }
-
-        .credit-card img{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-
-            transition:.5s;
-        }
-
-        .credit-card:hover img{
-            transform:scale(1.08);
-        }
-
-        .credit-overlay{
-            position:absolute;
-            inset:0;
-
-            background:linear-gradient(transparent 50%, rgba(0,0,0,.9));
-
-            display:flex;
-            flex-direction:column;
-            justify-content:flex-end;
-
-            padding:20px;
-        }
-
-        /* POPUP */
-
-        .popup{
-            position:fixed;
-            inset:0;
-
-            background:rgba(0,0,0,.92);
-
-            display:grid;
-            place-items:center;
-
-            opacity:0;
-            pointer-events:none;
-
-            transition:.3s;
-
-            z-index:99;
-
-            backdrop-filter:blur(10px);
-        }
-
-        .popup.active{
-            opacity:1;
-            pointer-events:all;
-        }
-
-        .popup img{
-            max-width:90%;
-            max-height:80vh;
-
-            border-radius:20px;
-            border:2px solid var(--p);
-        }
-
-        footer{
-            text-align:center;
-            padding:60px 0 30px;
-
-            opacity:.3;
-
-            font-size:11px;
-            letter-spacing:1px;
-        }
-
-        @media(max-width:768px){
-
-            .navbar{
-                flex-direction:column;
-                align-items:flex-start;
-            }
-
-            .nav-left{
-                flex-direction:column;
-                align-items:flex-start;
-            }
-
-            .logo-text{
-                font-size:1.7rem;
-            }
-
-            .grid{
-                grid-template-columns:1fr;
-            }
-
-            .credit-grid{
-                grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
-            }
-
-        }
-
-    </style>
-
+      }
+    }
+  }
+};
+</script>
+<style>
+body{
+  background:#faf6f6;
+  color:#170f11;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(220,38,38,.09),transparent 42%),
+    radial-gradient(circle at 12% 38%,rgba(190,18,60,.06),transparent 44%);
+  transition:background-color .25s ease,color .25s ease;
+}
+html.dark body{
+  background:#070507;
+  color:#f1ecec;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(220,38,38,.18),transparent 42%),
+    radial-gradient(circle at 12% 32%,rgba(101,16,15,.22),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(153,27,27,.10),transparent 45%);
+}
+.glass{
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(220,38,38,.15);
+  box-shadow:0 12px 30px -20px rgba(101,16,15,.16);
+}
+html.dark .glass{
+  background:rgba(20,10,13,.85);
+  border:1px solid rgba(239,68,68,.20);
+  box-shadow:0 12px 32px -20px rgba(0,0,0,.85);
+}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s}
+.hero-grid{
+  background-image:
+    linear-gradient(to right,rgba(127,29,29,.05) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(127,29,29,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 38%,#000 18%,transparent 100%);
+  mask-image:radial-gradient(ellipse 75% 70% at 50% 38%,#000 18%,transparent 100%);
+}
+html.dark .hero-grid{
+  background-image:
+    linear-gradient(to right,rgba(239,68,68,.06) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(239,68,68,.06) 1px,transparent 1px);
+}
+.hero-spotlight{
+  background:
+    radial-gradient(ellipse 46% 42% at 75% 42%,rgba(220,38,38,.14),transparent 72%),
+    radial-gradient(ellipse 48% 36% at 22% 18%,rgba(244,63,94,.08),transparent 70%);
+}
+html.dark .hero-spotlight{
+  background:
+    radial-gradient(ellipse 46% 46% at 76% 44%,rgba(220,38,38,.26),transparent 72%),
+    radial-gradient(ellipse 44% 40% at 22% 20%,rgba(153,27,27,.22),transparent 70%),
+    radial-gradient(ellipse 35% 30% at 62% 72%,rgba(224,181,166,.06),transparent 70%);
+}
+.hero-cta-glow{
+  box-shadow:0 12px 28px -10px rgba(220,38,38,.5),0 6px 16px -8px rgba(185,28,28,.4);
+}
+.hero-cta-glow:hover{
+  box-shadow:0 16px 36px -8px rgba(220,38,38,.65),0 8px 22px -6px rgba(225,29,72,.5);
+}
+html.dark .hero-cta-glow{
+  box-shadow:0 0 34px -6px rgba(220,38,38,.65),0 10px 24px -10px rgba(239,68,68,.55);
+}
+html.dark .hero-cta-glow:hover{
+  box-shadow:0 0 44px -4px rgba(239,68,68,.8),0 12px 30px -8px rgba(244,63,94,.6);
+}
+.glass-dock{
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(252,247,247,.95) 100%);
+  border:1px solid rgba(220,38,38,.18);
+  box-shadow:0 20px 44px -22px rgba(101,16,15,.18),inset 0 1px 0 rgba(255,255,255,.9);
+}
+html.dark .glass-dock{
+  background:linear-gradient(180deg,rgba(28,13,17,.90) 0%,rgba(14,7,9,.90) 100%);
+  border:1px solid rgba(239,68,68,.24);
+  box-shadow:0 22px 50px -22px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,107,114,.14);
+}
+.art-frame{
+  background:linear-gradient(145deg,rgba(220,38,38,.55),rgba(20,8,11,.95) 45%,rgba(224,181,166,.35));
+  box-shadow:0 26px 60px -22px rgba(185,28,28,.45),0 0 48px -18px rgba(239,68,68,.38);
+}
+html.dark .art-frame{
+  background:linear-gradient(145deg,rgba(239,68,68,.75),rgba(20,8,11,.95) 42%,rgba(224,181,166,.38));
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.95),0 0 65px -18px rgba(220,38,38,.60);
+}
+.art-frame:hover{
+  box-shadow:0 32px 72px -18px rgba(185,28,28,.55),0 0 60px -14px rgba(239,68,68,.55);
+}
+:focus-visible{outline:2px solid #dc2626;outline-offset:2px}
+html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
+<body class="min-h-screen flex flex-col">
 
-<body>
-
-<div class="container">
-
-    <!-- NAVBAR -->
-
-    <nav class="navbar">
-
-        <div class="nav-left">
-
-            <a href="#" class="logo">
-
-                <img id="siteLogo" class="logo-img">
-
-                <span class="logo-text">
-                    BLONDERAX SHOP
-                </span>
-
-            </a>
-
-            <!-- MENU -->
-
-            <div class="nav-menu">
-
-                <a href="#"
-                class="nav-link active"
-                onclick="showPage('home', this)">
-
-                    <i class="fas fa-house"></i>
-                    หน้าหลัก
-
-                </a>
-
-                <a href="#"
-                class="nav-link"
-                onclick="showPage('credits', this)">
-
-                    <i class="fas fa-images"></i>
-                    เครดิต
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- DISCORD -->
-
-        <a id="discordBtn"
-        target="_blank"
-        class="discord-btn">
-
-            <i class="fab fa-discord"></i>
-            Order on Discord
-
-        </a>
-
-    </nav>
-
-    <!-- HOME -->
-
-    <section id="home" class="page active">
-
-        <h2 class="section-title">
-
-            <i class="fas fa-layer-group"></i>
-            สถานะเงินเขียว
-
-        </h2>
-
-        <div class="grid" id="serverGrid"></div>
-
-    </section>
-
-    <!-- CREDIT -->
-
-    <section id="credits" class="page">
-
-        <h2 class="section-title">
-
-            <i class="fas fa-history"></i>
-            ประวัติการซื้อขาย
-
-        </h2>
-
-        <div class="credit-grid" id="creditGrid"></div>
-
-    </section>
-
-    <footer>
-        © 2026 BLONDERAX SHOP • CHEAP GREEN CASH • FAST DELIVERY • HAND FARMED
-    </footer>
-
+<!-- แบนเนอร์แจ้งเตือน (จุดหลักจุดที่ 1) -->
+<div class="bg-red-50 dark:bg-red-950/60 border-b border-red-200 dark:border-red-500/30 py-2 px-4 text-center text-xs sm:text-sm text-red-900 dark:text-amber-200">
+  เว็บนี้ <strong>ไม่มีการสั่งซื้อหรือชำระเงินใดๆ ทั้งสิ้น</strong> ต้องเปิด Ticket ใน Discord หรือสั่งผ่านแชทร้านค้าเท่านั้น • <a href="#policy" class="underline font-semibold text-red-950 dark:text-white hover:text-red-600 dark:hover:text-red-300">อ่านเงื่อนไขก่อนสั่งซื้อ</a>
 </div>
 
-<!-- POPUP -->
+<header class="sticky top-0 z-40 bg-white/90 dark:bg-obsidian-bg/90 backdrop-blur-md border-b border-red-100 dark:border-obsidian-border">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+    <a href="#home" class="flex items-center gap-3 min-w-0 group">
+      <div class="relative w-10 h-10 shrink-0 rounded-xl overflow-hidden ring-1 ring-red-500/40 shadow-[0_0_16px_-4px_rgba(220,38,38,0.55)] bg-obsidian-card flex items-center justify-center">
+        <img id="headerLogo" alt="Blonderax Shop" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105">
+        <div id="headerLogoFallback" class="hidden w-full h-full bg-gradient-to-br from-red-600 to-rose-950 text-white font-extrabold text-lg items-center justify-center">B</div>
+      </div>
+      <div class="leading-tight truncate">
+        <div id="headerBrand" class="font-bold text-slate-900 dark:text-white truncate">Blonderax <span class="text-red-600 dark:text-red-400">Shop</span></div>
+        <div id="headerSubtitle" class="text-[11px] text-slate-500 dark:text-rose-200/70 truncate">FiveM • เงินเขียว / OC</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600 dark:text-slate-300">
+      <a href="#credits" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">เครดิต</a>
+      <a href="#calculator" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">เครื่องคิดเลข</a>
+      <a href="#policy" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">เงื่อนไข</a>
+      <a href="#contact" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">ติดต่อ</a>
+      <a href="#faq" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">คำถามที่พบบ่อย</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="themeToggle" aria-label="สลับเป็นโหมดกลางวัน" title="สลับเป็นโหมดกลางวัน" class="inline-flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:px-3 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-obsidian-card dark:hover:bg-red-950/60 border border-red-200/80 dark:border-obsidian-border text-red-700 dark:text-amber-300 text-sm transition-colors">
+        <i id="themeIcon" class="fa-solid fa-sun"></i>
+        <span id="themeLabel" class="hidden sm:inline text-xs font-semibold text-slate-700 dark:text-slate-200">กลางวัน</span>
+      </button>
+      <button type="button" data-open-order class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white text-sm font-semibold transition-colors"><i class="fa-brands fa-discord"></i><span class="hidden sm:inline">วิธีสั่งซื้อผ่าน Discord</span><span class="sm:hidden">สั่งซื้อ</span></button>
+      <button type="button" id="menuBtn" aria-label="เมนู" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden w-10 h-10 rounded-xl bg-red-50 dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-800 dark:text-slate-200"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-obsidian-card border-t border-red-100 dark:border-obsidian-border px-4 py-3 text-sm space-y-1 text-slate-700 dark:text-slate-200">
+    <a href="#credits" class="block px-3 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40">เครดิตลูกค้า</a>
+    <a href="#calculator" class="block px-3 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40">เครื่องคิดเลข</a>
+    <a href="#policy" class="block px-3 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40">เงื่อนไขก่อนสั่งซื้อ</a>
+    <a href="#contact" class="block px-3 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40">ติดต่อร้าน</a>
+    <a href="#faq" class="block px-3 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40">คำถามที่พบบ่อย</a>
+  </div>
+</header>
 
-<div class="popup" id="p" onclick="this.classList.remove('active')">
+<!-- HERO: SPLIT SHOWCASE -->
+<section id="home" class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 lg:py-20 scroll-mt-20">
+  <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+  <div class="hero-spotlight absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-    <img id="pi">
+  <div class="relative z-10 max-w-6xl mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
+      <!-- Artwork Showcase (บนมือถืออยู่บนสุดพอดีตา / บนคอมอยู่ฝั่งขวา) -->
+      <div class="lg:col-span-5 lg:order-2 flex justify-center">
+        <button type="button" id="heroArtworkBtn" aria-label="กดเพื่อขยายดูรูป Blonderax Shop" class="art-frame group relative w-full max-w-[240px] sm:max-w-[300px] lg:max-w-[400px] p-[2px] rounded-[2rem] transition-all duration-300 hover:-translate-y-1 cursor-zoom-in">
+          <!-- มุมกรอบสไตล์เกมมิ่ง -->
+          <span class="pointer-events-none hidden sm:block absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-red-500/80 rounded-tl-2xl" aria-hidden="true"></span>
+          <span class="pointer-events-none hidden sm:block absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-red-500/80 rounded-br-2xl" aria-hidden="true"></span>
+
+          <div class="relative aspect-square w-full overflow-hidden rounded-[calc(2rem-2px)] bg-[#0b0406]">
+            <img id="heroArtworkImg" alt="Blonderax Shop FiveM Artwork" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div id="heroArtworkFallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-[#1f070b] via-[#0d0406] to-[#3b0b10] text-center p-6">
+              <div class="w-20 h-20 rounded-2xl bg-red-600/20 border border-red-500/50 flex items-center justify-center text-red-400 text-3xl font-extrabold mb-3">B</div>
+              <div class="text-white font-extrabold text-xl tracking-wide">BLONDERAX</div>
+              <div class="text-xs text-rose-200/75 mt-1">วางไฟล์รูป Blonderax.png ในโฟลเดอร์เดียวกัน</div>
+            </div>
+
+            <!-- ป้ายเล็กด้านบนขวา & เงาขอบล่างเบา ๆ -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 via-black/20 to-transparent" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-red-500/40 text-[10px] font-bold tracking-wider text-rose-100 uppercase">
+              <i class="fa-solid fa-fire text-red-500 mr-1"></i>Official
+            </div>
+            <div class="pointer-events-none absolute bottom-3 right-3 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md border border-white/15 flex items-center justify-center text-rose-100 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Content Column -->
+      <div class="lg:col-span-7 lg:order-1 text-center lg:text-left">
+        <!-- Live Status Pill -->
+        <div id="heroShopBadge" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-obsidian-card/90 backdrop-blur-md border border-red-200/80 dark:border-red-500/30 text-xs font-medium text-slate-700 dark:text-slate-300 mb-6 shadow-md">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span><span>กำลังเช็กเวลาทำการ…</span>
+        </div>
+
+        <!-- Headline & Subline (คุมระยะบรรทัดกันสระไทยชนกัน) -->
+        <h1 class="mb-8">
+          <span class="block text-[1.7rem] sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.45] sm:whitespace-nowrap">
+            <span class="whitespace-nowrap">ขาย<span class="inline-block py-0.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-500 dark:from-red-400 dark:via-rose-400 dark:to-amber-200 bg-clip-text text-transparent">เงินเขียว FiveM</span></span> <span class="whitespace-nowrap">ราคาถูก</span>
+          </span>
+          <span class="block mt-2.5 sm:mt-3 text-base sm:text-2xl font-semibold text-slate-600 dark:text-rose-100/85 leading-relaxed">
+            เปิด Ticket ใน <span class="text-[#4f5bd5] dark:text-[#8b98ff] whitespace-nowrap"><i class="fa-brands fa-discord mr-1.5 text-[0.95em]"></i>Discord</span> เพื่อสั่งซื้อ
+          </span>
+        </h1>
+
+        <!-- Balanced CTA Pair -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
+          <button type="button" data-open-order class="hero-cta-glow group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white font-bold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110">
+            <i class="fa-brands fa-discord text-lg transition-transform duration-200 group-hover:scale-110"></i>
+            <span>วิธีสั่งซื้อผ่าน Discord</span>
+          </button>
+          <a href="#credits" class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-white/90 dark:bg-obsidian-card/85 backdrop-blur-md border border-red-200 dark:border-red-500/35 hover:border-red-500 dark:hover:border-red-400 hover:bg-red-50/70 dark:hover:bg-red-950/50 text-slate-900 dark:text-white font-semibold text-sm sm:text-base shadow-sm dark:shadow-none transition-all duration-200 hover:-translate-y-0.5">
+            <i class="fa-solid fa-receipt text-red-600 dark:text-red-400"></i>
+            <span>ดูเครดิตลูกค้า</span>
+            <i class="fa-solid fa-arrow-down text-xs text-slate-400 dark:text-rose-200/70 transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-red-600 dark:group-hover:text-red-400"></i>
+          </a>
+        </div>
+
+        <!-- Unified Glass Stats Dock -->
+        <div class="relative max-w-xl mx-auto lg:mx-0 mt-10 rounded-3xl glass-dock backdrop-blur-md overflow-hidden">
+          <div class="h-px w-full bg-gradient-to-r from-transparent via-red-500/70 to-transparent" aria-hidden="true"></div>
+          <div class="grid grid-cols-2 divide-x divide-red-100 dark:divide-red-950/80">
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-4 text-center sm:text-left">
+              <div class="w-11 h-11 shrink-0 rounded-2xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/35 text-red-600 dark:text-red-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <div id="statCredits" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">–</div>
+                <div class="text-xs text-slate-500 dark:text-rose-200/70 mt-0.5">เครดิตในระบบ</div>
+              </div>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-4 text-center sm:text-left">
+              <div class="w-11 h-11 shrink-0 rounded-2xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/35 text-rose-600 dark:text-amber-200 flex items-center justify-center text-lg">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+              <div>
+                <div id="statHours" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight whitespace-nowrap">–</div>
+                <div class="text-xs text-slate-500 dark:text-rose-200/70 mt-0.5">เวลาทำการ (ไทย)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Payment Micro-line -->
+        <p id="heroMetaLine" class="mt-5 text-xs text-slate-500 dark:text-rose-200/70 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDITS -->
+<section id="credits" class="py-14 border-t border-red-100 dark:border-obsidian-border/80 scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl mx-auto text-center mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">เครดิตลูกค้า</h2>
+      <div id="syncStatus" class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-obsidian-card border border-red-200 dark:border-obsidian-border text-xs text-slate-500 dark:text-slate-400">กำลังโหลดเครดิต…</div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mb-8" id="creditFilters">
+      <button type="button" data-f="all" class="cf px-4 py-2 rounded-xl text-sm">ทั้งหมด</button>
+      <button type="button" data-f="slip" class="cf px-4 py-2 rounded-xl text-sm"><i class="fa-solid fa-receipt mr-1"></i>เฉพาะที่มีสลิป</button>
+    </div>
+    <div id="creditsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="creditsPagination" class="hidden flex-col items-center gap-3 mt-8">
+      <p id="creditsCount" class="text-xs text-slate-500 dark:text-rose-200/70 tabular-nums"></p>
+      <nav id="pageNav" aria-label="เลือกหน้าเครดิต" class="hidden flex-wrap items-center justify-center gap-1.5 sm:gap-2"></nav>
+    </div>
+    <div id="creditsEmpty" class="hidden max-w-xl mx-auto text-center glass rounded-3xl p-8">
+      <i class="fa-solid fa-folder-open text-3xl text-red-300 dark:text-red-500/40 mb-3"></i>
+      <h3 id="emptyTitle" class="font-bold text-slate-900 dark:text-white"></h3>
+      <p id="emptyText" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+      <button type="button" id="retryCreditsBtn" class="hidden mt-5 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-semibold text-white transition-colors"><i class="fa-solid fa-rotate-right mr-2"></i>ลองโหลดใหม่</button>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator" class="py-14 border-t border-red-100 dark:border-obsidian-border/80 scroll-mt-20">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="max-w-2xl mx-auto text-center mb-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">เครื่องคิดเลขคำนวณเรทเงิน</h2>
+      <p class="mt-2 text-xs sm:text-sm text-slate-500 dark:text-rose-200/70">ใส่เรทเงินและเลือกหน่วยได้เอง • สอบถามเรทราคาล่าสุดจากแอดมินใน Discord</p>
+    </div>
+
+    <div class="glass rounded-3xl p-5 sm:p-8 space-y-6">
+      <!-- Mode Toggle -->
+      <div class="flex flex-wrap justify-center gap-2" role="tablist" aria-label="โหมดการคำนวณ">
+        <button type="button" id="calcModeGame" role="tab" aria-selected="true" class="px-4 py-2 rounded-xl text-sm transition-colors">
+          <i class="fa-solid fa-coins mr-1.5"></i>เงินในเกม → ราคาบาท
+        </button>
+        <button type="button" id="calcModeThb" role="tab" aria-selected="false" class="px-4 py-2 rounded-xl text-sm transition-colors">
+          <i class="fa-solid fa-baht-sign mr-1.5"></i>งบเงินบาท → เงินในเกม
+        </button>
+      </div>
+
+      <!-- Inputs Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Custom Rate -->
+        <div class="rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border p-4 sm:p-5 space-y-3 flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-sliders text-red-600 dark:text-red-400 mr-1.5"></i>ตั้งเรทเงินเอง</span>
+            <span class="text-[11px] text-slate-500 dark:text-rose-200/65">บาท ต่อ หน่วยเกม</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label for="calcRateBaht" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">ราคา (บาท)</label>
+              <input id="calcRateBaht" type="text" inputmode="decimal" placeholder="เช่น 50" autocomplete="off"
+                class="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-900 dark:text-white text-sm font-semibold tabular-nums placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-red-500/35 focus:border-red-500">
+            </div>
+            <div class="grid grid-cols-12 gap-2.5">
+              <div class="col-span-5">
+                <label for="calcRateQty" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">ต่อจำนวน</label>
+                <input id="calcRateQty" type="text" inputmode="decimal" value="1" placeholder="1" autocomplete="off"
+                  class="w-full h-11 px-3 rounded-xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-900 dark:text-white text-sm font-semibold tabular-nums placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-red-500/35 focus:border-red-500">
+              </div>
+              <div class="col-span-7">
+                <label for="calcRateUnit" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">หน่วยเรท</label>
+                <select id="calcRateUnit"
+                  class="w-full h-11 px-3 rounded-xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500/35 focus:border-red-500">
+                  <option value="M" selected>M (ล้าน)</option>
+                  <option value="K">K (พัน)</option>
+                  <option value="B">B (พันล้าน)</option>
+                  <option value="1">หน่วย ($)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p id="calcRateHint" class="text-[11px] text-slate-500 dark:text-rose-200/65 leading-relaxed mt-auto">ตัวอย่าง: M ละ 50 บาท ใส่ 50 ต่อ 1 M • 100K ละ 15 บาท ใส่ 15 ต่อ 100 K</p>
+        </div>
+
+        <!-- Amount Input -->
+        <div class="rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border p-4 sm:p-5 space-y-3 flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <span id="calcAmountTitle" class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-calculator text-red-600 dark:text-red-400 mr-1.5"></i>จำนวนเงินที่ต้องการ</span>
+            <span id="calcAmountSub" class="text-[11px] text-slate-500 dark:text-rose-200/65">เลือกหน่วยได้เอง</span>
+          </div>
+
+          <!-- Mode A: Game -> THB -->
+          <div id="calcGameInputWrap" class="space-y-3">
+            <div>
+              <label for="calcGameAmount" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">จำนวนเงินในเกม</label>
+              <input id="calcGameAmount" type="text" inputmode="decimal" placeholder="เช่น 5" autocomplete="off"
+                class="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-900 dark:text-white text-sm font-semibold tabular-nums placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-red-500/35 focus:border-red-500">
+            </div>
+            <div>
+              <label for="calcGameUnit" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">หน่วยเงินในเกม</label>
+              <select id="calcGameUnit"
+                class="w-full h-11 px-3 rounded-xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500/35 focus:border-red-500">
+                <option value="M" selected>M (ล้าน)</option>
+                <option value="K">K (พัน)</option>
+                <option value="B">B (พันล้าน)</option>
+                <option value="1">หน่วย ($)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mode B: THB -> Game -->
+          <div id="calcThbInputWrap" class="hidden space-y-3">
+            <div>
+              <label for="calcThbAmount" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">งบเงินบาท (บาท)</label>
+              <input id="calcThbAmount" type="text" inputmode="decimal" placeholder="เช่น 200" autocomplete="off"
+                class="w-full h-11 px-3.5 rounded-xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-900 dark:text-white text-sm font-semibold tabular-nums placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-red-500/35 focus:border-red-500">
+            </div>
+            <div>
+              <label for="calcOutputUnit" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">แสดงผลเป็นหน่วย</label>
+              <select id="calcOutputUnit"
+                class="w-full h-11 px-3 rounded-xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500/35 focus:border-red-500">
+                <option value="M" selected>M (ล้าน)</option>
+                <option value="K">K (พัน)</option>
+                <option value="B">B (พันล้าน)</option>
+                <option value="1">หน่วย ($)</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="calcAmountHint" class="text-[11px] text-slate-500 dark:text-rose-200/65 leading-relaxed mt-auto">รองรับทศนิยม เช่น 2.5 M หรือ 500 K</p>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div aria-live="polite" class="rounded-2xl bg-gradient-to-br from-red-50 via-white to-rose-50 dark:from-[#1e0b10] dark:via-[#12080b] dark:to-[#0d0507] border border-red-200 dark:border-red-500/35 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div id="calcResultLabel" class="text-xs font-medium text-slate-500 dark:text-rose-200/70 mb-1">ยอดที่ต้องชำระโดยประมาณ</div>
+          <div class="flex flex-wrap items-baseline gap-2">
+            <span id="calcResultValue" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">–</span>
+            <span id="calcResultUnit" class="text-base sm:text-lg font-bold text-red-600 dark:text-red-400">บาท</span>
+          </div>
+          <p id="calcResultDetail" class="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">กรอกเรทเงินและจำนวนเพื่อคำนวณอัตโนมัติ</p>
+        </div>
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+          <button type="button" id="calcCopyBtn" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors">
+            <i class="fa-regular fa-copy"></i>คัดลอกยอด
+          </button>
+          <button type="button" id="calcResetBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-red-50 dark:bg-obsidian-card dark:hover:bg-red-950/50 border border-red-200/80 dark:border-obsidian-border text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+            <i class="fa-solid fa-rotate-left"></i>ล้างค่า
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLICY -->
+<section id="policy" class="py-14 border-t border-red-100 dark:border-obsidian-border/80 scroll-mt-20">
+  <div class="max-w-4xl mx-auto px-4">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">โปรดอ่านก่อนสั่งซื้อ</h2>
+    <div class="space-y-3">
+      <div class="p-5 rounded-2xl bg-red-50 dark:bg-red-950/35 border border-red-200 dark:border-red-500/40">
+        <h3 class="font-bold text-red-700 dark:text-red-300 mb-1"><i class="fa-solid fa-triangle-exclamation mr-2"></i>ความเสี่ยง</h3>
+        <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">การซื้อขายเงินเขียวหรือ OC ในทุกประเทศ มีความเสี่ยงที่บัญชีจะถูกแบน</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-500/35">
+        <h3 class="font-bold text-amber-800 dark:text-amber-300 mb-1"><i class="fa-solid fa-scale-balanced mr-2"></i>การปฏิเสธความรับผิดชอบ</h3>
+        <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">ทางร้านไม่รับผิดชอบต่อความเสียหายจากการถูกแบนที่เกิดกับบัญชีของลูกค้า เพราะเป็นความเสี่ยงที่ผู้ซื้อรับทราบและยอมรับก่อนทำรายการ</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-slate-100 dark:bg-zinc-900/80 border border-slate-300 dark:border-zinc-500/40">
+        <h3 class="font-bold text-slate-800 dark:text-zinc-100 mb-1"><i class="fa-solid fa-video text-emerald-600 dark:text-emerald-400 mr-2"></i>เงื่อนไขการรับประกัน</h3>
+        <p class="text-sm text-slate-700 dark:text-zinc-200 leading-relaxed">ร้านชดเชยเฉพาะความผิดพลาดจากการทำงานของร้านโดยตรง เช่น โอนเงินไม่ครบ หรือส่งผิด กรณีอื่นผู้ซื้อต้องมีวิดีโอหลักฐานขณะทำรายการที่ชัดเจนและครบถ้วน</p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500 dark:text-rose-200/70 mt-4">แนะนำให้อัดคลิปหน้าจอตั้งแต่ก่อนเริ่มรายการจนจบ</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-14 border-t border-red-100 dark:border-obsidian-border/80 scroll-mt-20">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="rounded-3xl bg-white dark:bg-obsidian-card border border-red-200/80 dark:border-obsidian-border shadow-sm dark:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">ขั้นตอนสั่งซื้อ</h2>
+        <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+          <li>ดูเครดิตลูกค้าและอ่านเงื่อนไขก่อนสั่งซื้อ</li>
+          <li>เข้า Discord ของร้าน แล้วเปิด Ticket หรือแชทหาร้านค้า</li>
+          <li>สอบถามประเทศที่เปิดรับและเรทราคาล่าสุด พร้อมแจ้งจำนวนเงิน และอัดคลิปหน้าจอตลอดการทำรายการ</li>
+        </ol>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-3 mt-6">
+          <div class="rounded-2xl bg-red-50/60 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border p-4 flex items-start gap-3">
+            <i class="fa-solid fa-wallet text-red-600 dark:text-red-400 mt-1"></i>
+            <div>
+              <div class="text-xs text-slate-500 dark:text-rose-200/70">ช่องทางชำระเงิน</div>
+              <div id="payText" class="font-semibold text-slate-900 dark:text-white"></div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-red-50/60 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border p-4 flex items-start gap-3">
+            <i class="fa-regular fa-clock text-emerald-600 dark:text-emerald-400 mt-1"></i>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs text-slate-500 dark:text-rose-200/70">เวลาทำการแอดมิน</span>
+                <span id="contactShopBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
+              </div>
+              <div id="hoursText" class="font-semibold text-slate-900 dark:text-white mt-0.5"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 p-4 rounded-2xl bg-red-50/60 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border text-xs text-slate-600 dark:text-slate-300 space-y-2 leading-relaxed">
+          <div class="font-semibold text-slate-900 dark:text-white"><i class="fa-solid fa-magnifying-glass text-red-600 dark:text-red-400 mr-1.5"></i>วิธีเช็ก Discord ID แอดมิน</div>
+          <p>เปิด <strong class="text-slate-900 dark:text-white">Settings &gt; Advanced &gt; Developer Mode</strong> ในแอป Discord แล้วคลิกขวา (หรือกดค้างบนมือถือ) ที่โปรไฟล์ผู้ทักมาเพื่อเลือก <strong class="text-slate-900 dark:text-white">Copy User ID</strong> นำมาเทียบกับเลขด้านขวาให้ตรงทุกหลัก และตรวจสอบ <strong class="text-slate-900 dark:text-white">ชื่อบัญชีปลายทาง</strong> ให้ตรงกับที่แอดมินแจ้งใน Ticket ทุกครั้งก่อนกดโอน</p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Shop Official Identity Header Card -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-red-50 via-white to-rose-50 dark:from-[#1e0b10] dark:via-[#12080b] dark:to-[#0d0507] border border-red-200 dark:border-red-500/35 flex items-center gap-3.5">
+          <div class="w-14 h-14 shrink-0 rounded-2xl overflow-hidden ring-2 ring-red-500/50 shadow-[0_0_20px_-6px_rgba(220,38,38,0.65)] bg-obsidian-bg flex items-center justify-center">
+            <img id="contactLogo" alt="Blonderax Shop" class="w-full h-full object-cover">
+            <div id="contactLogoFallback" class="hidden w-full h-full bg-gradient-to-br from-red-600 to-rose-950 text-white font-extrabold text-2xl items-center justify-center">B</div>
+          </div>
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1 text-[10px] font-bold tracking-wide text-red-700 dark:text-red-300 uppercase mb-0.5">
+              <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>บัญชีร้านแท้ • ตรวจ ID ก่อนโอน
+            </div>
+            <div class="font-bold text-slate-900 dark:text-white truncate" id="discordName"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border flex items-center justify-between gap-3">
+          <div class="min-w-0"><div class="text-xs text-slate-500 dark:text-rose-200/70">Discord ID แอดมิน</div><div class="font-bold text-slate-900 dark:text-white break-all tabular-nums" id="adminId"></div></div>
+          <button type="button" id="copyIdBtn" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-xs text-white font-semibold transition-colors"><i class="fa-regular fa-copy mr-1"></i>คัดลอก</button>
+        </div>
+        <div class="p-4 rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border flex items-center justify-between gap-3">
+          <div class="min-w-0"><div class="text-xs text-slate-500 dark:text-rose-200/70">ชื่อสำหรับเพิ่มเพื่อน</div><div class="font-bold text-slate-900 dark:text-white break-all" id="friendName"></div></div>
+          <button type="button" id="copyFriendBtn" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-xs text-white font-semibold transition-colors"><i class="fa-regular fa-copy mr-1"></i>คัดลอก</button>
+        </div>
+        <a id="profileLink" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border flex items-center justify-between gap-3 hover:border-[#5865F2] dark:hover:border-[#5865F2] transition-colors">
+          <div><div class="text-xs text-slate-500 dark:text-rose-200/70">โปรไฟล์ Discord แอดมิน</div><div class="font-bold text-slate-900 dark:text-white">เปิดโปรไฟล์เพื่อแชท / เพิ่มเพื่อน</div></div>
+          <span class="shrink-0 px-3.5 py-2 rounded-xl bg-[#5865F2] text-xs text-white font-semibold">เปิดโปรไฟล์</span>
+        </a>
+        <a id="inviteLink" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border flex items-center justify-between gap-3 hover:border-[#5865F2] dark:hover:border-[#5865F2] transition-colors">
+          <div><div class="text-xs text-slate-500 dark:text-rose-200/70">Discord server ร้าน</div><div class="font-bold text-slate-900 dark:text-white">เข้า Discord ร้านเพื่อเปิด Ticket</div></div>
+          <span class="shrink-0 px-3.5 py-2 rounded-xl bg-[#5865F2] text-xs text-white font-semibold">เข้าร่วม</span>
+        </a>
+        <div class="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/45 border border-red-200 dark:border-red-500/40 text-xs text-red-900 dark:text-rose-200"><i class="fa-solid fa-user-shield mr-1.5 text-red-600 dark:text-red-400"></i><strong>ระวังมิจฉาชีพ:</strong> แอดมินไม่เคยทักหาลูกค้าก่อน ตรวจ Discord ID ให้ตรงกับในหน้านี้ทุกครั้งก่อนโอน</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (ล่างสุดใต้ขั้นตอนสั่งซื้อ) -->
+<section id="faq" class="py-14 border-t border-red-100 dark:border-obsidian-border/80 scroll-mt-20">
+  <div class="max-w-3xl mx-auto px-4">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">คำถามที่พบบ่อย</h2>
+    <div class="space-y-3" id="faqList"></div>
+  </div>
+</section>
+
+<!-- Footer (จุดหลักจุดที่ 3) -->
+<footer class="border-t border-red-100 dark:border-obsidian-border bg-white/85 dark:bg-[#050304] py-7 mt-auto">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-rose-200/65">
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 shrink-0 rounded-lg overflow-hidden ring-1 ring-red-500/40 bg-obsidian-card flex items-center justify-center">
+        <img id="footerLogo" alt="Blonderax Shop" class="w-full h-full object-cover">
+        <div id="footerLogoFallback" class="hidden w-full h-full bg-gradient-to-br from-red-600 to-rose-950 text-white font-bold text-xs items-center justify-center">B</div>
+      </div>
+      <span id="footerBrand" class="font-bold text-slate-800 dark:text-white">Blonderax Shop</span>
+    </div>
+    <span>เว็บนี้ไม่มีการสั่งซื้อ สั่งผ่าน Ticket ใน Discord หรือแชทร้านค้าเท่านั้น</span>
+  </div>
+</footer>
+
+<!-- ORDER MODAL (จุดหลักจุดที่ 2) -->
+<div id="orderModal" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-4 bg-black/65 dark:bg-black/85 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+  <div class="relative max-w-lg w-full bg-white dark:bg-obsidian-card border border-red-300 dark:border-red-500/45 rounded-3xl overflow-hidden shadow-2xl my-6 sm:my-8">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-red-100 dark:border-obsidian-border bg-red-50/70 dark:bg-[#0c0608]">
+      <h3 id="orderTitle" class="font-bold text-slate-900 dark:text-white">ยอมรับเงื่อนไขก่อนสั่งซื้อ</h3>
+      <button type="button" data-close-modal aria-label="ปิด" class="w-8 h-8 rounded-lg bg-slate-200/80 hover:bg-red-100 text-slate-700 dark:bg-zinc-800 dark:text-slate-200 dark:hover:bg-red-500/25"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-6 space-y-4">
+      <ul class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-500/35 space-y-2 text-xs text-slate-700 dark:text-slate-200 list-disc list-inside">
+        <li>ซื้อขายเงินเขียว/OC มีความเสี่ยงถูกแบน</li>
+        <li>ร้านไม่รับผิดชอบกรณีบัญชีถูกแบน</li>
+        <li>ชดเชยเฉพาะความผิดพลาดของร้าน กรณีอื่นต้องมีวิดีโอหลักฐาน</li>
+      </ul>
+      <label class="flex items-start gap-3 p-3.5 rounded-xl bg-red-50/40 dark:bg-[#0c0608] border border-red-200/80 dark:border-obsidian-border cursor-pointer">
+        <input type="checkbox" id="accept" class="mt-1 w-4 h-4 accent-red-600">
+        <span class="text-sm text-slate-700 dark:text-slate-200">ฉันอ่านและยอมรับความเสี่ยงการถูกแบน และจะอัดวิดีโอหลักฐานขณะทำรายการ</span>
+      </label>
+      <div id="orderWrap" class="opacity-40 pointer-events-none space-y-3" inert>
+        <div class="rounded-2xl bg-red-50/40 dark:bg-[#0c0608] border border-red-100 dark:border-obsidian-border p-4 text-sm text-slate-600 dark:text-slate-300 space-y-3">
+          <p class="font-semibold text-slate-900 dark:text-white">วิธีสั่งซื้อ (ไม่มีการสั่งซื้อบนเว็บนี้)</p>
+          <ol class="list-decimal list-inside space-y-2.5">
+            <li>กดปุ่มด้านล่างเพื่อเข้า Discord ของร้าน แล้วเปิด Ticket สั่งซื้อ หรือแชทหาร้านค้าโดยตรง</li>
+            <li>สอบถามประเทศที่เปิดรับและเรทราคาล่าสุด พร้อมแจ้งจำนวนเงินที่ต้องการ</li>
+            <li>รอแอดมินตอบและยืนยันยอดก่อนโอน พร้อมอัดคลิปหน้าจอตลอดการทำรายการ</li>
+          </ol>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-xs text-amber-800 dark:text-amber-200"><i class="fa-solid fa-lock mr-1.5"></i>อย่าส่งรหัสผ่านหรือข้อมูลที่ละเอียดอ่อนให้ใคร</div>
+        <a id="orderDiscordBtn" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"><i class="fa-brands fa-discord"></i>เปิด Discord เพื่อสร้าง Ticket</a>
+        <a id="orderProfileBtn" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"><i class="fa-regular fa-comment-dots"></i>แชทหาร้านค้า (โปรไฟล์ Discord)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIP MODAL -->
+<div id="slipModal" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-4 bg-black/70 dark:bg-black/90 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="slipTitle">
+  <div class="relative max-w-md w-full bg-white dark:bg-obsidian-card border border-red-200 dark:border-red-500/40 rounded-3xl overflow-hidden shadow-2xl my-6 sm:my-8">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-red-100 dark:border-obsidian-border bg-red-50/70 dark:bg-[#0c0608]">
+      <h3 id="slipTitle" class="font-bold text-slate-900 dark:text-white text-sm"></h3>
+      <button type="button" data-close-modal aria-label="ปิด" class="w-8 h-8 rounded-lg bg-slate-200/80 hover:bg-red-100 text-slate-700 dark:bg-zinc-800 dark:text-slate-200 dark:hover:bg-red-500/25"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div id="slipVisual" class="rounded-2xl overflow-hidden border border-red-100 dark:border-obsidian-border bg-slate-100 dark:bg-[#0c0608]"></div>
+      <div id="slipZoomBar" class="hidden items-center justify-between gap-2 text-xs">
+        <button type="button" id="openFullSlipBtn" class="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition-colors"><i class="fa-solid fa-magnifying-glass-plus mr-1.5"></i>ดูภาพขนาดเต็ม</button>
+        <a id="openSlipNewTab" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-red-50 dark:bg-zinc-900 border border-red-200 dark:border-zinc-700 hover:border-red-400 text-red-700 dark:text-slate-200 font-medium transition-colors" aria-label="เปิดรูปในแท็บใหม่"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-red-50/50 dark:bg-[#0c0608] border border-red-100 dark:border-obsidian-border space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-slate-500 dark:text-rose-200/70">ประเทศ</span><span id="slipServer" class="font-bold text-red-700 dark:text-rose-300"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500 dark:text-rose-200/70">จำนวน</span><span id="slipAmount" class="font-bold text-emerald-700 dark:text-emerald-400"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500 dark:text-rose-200/70">วันที่</span><span id="slipDate" class="text-slate-700 dark:text-slate-200"></span></div>
+        <div id="slipReviewWrap" class="pt-2 border-t border-red-100 dark:border-obsidian-border"><span class="text-slate-500 dark:text-rose-200/70 block mb-1">รีวิวจากลูกค้า</span><p id="slipReview" class="text-slate-700 dark:text-slate-200 italic"></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULLSCREEN LIGHTBOX (ใช้ดูได้ทั้งรูปสลิปและรูป Blonderax ขนาดเต็ม) -->
+<div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-black/95 overflow-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="ดูรูปขนาดเต็ม">
+  <button type="button" id="closeLightboxBtn" aria-label="ปิดภาพขนาดเต็ม" class="fixed top-4 right-4 z-10 w-10 h-10 rounded-xl bg-zinc-900/90 border border-red-500/40 text-white hover:bg-red-600/40 transition-colors"><i class="fa-solid fa-xmark"></i></button>
+  <div id="lightboxBackdrop" class="min-h-full flex items-start sm:items-center justify-center pt-10 pb-6">
+    <img id="lightboxImg" alt="ภาพขนาดเต็ม" class="max-w-full sm:max-w-3xl h-auto rounded-2xl border border-red-500/35 shadow-[0_0_50px_-10px_rgba(220,38,38,0.45)]">
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-5 right-5 z-[70] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-white dark:bg-obsidian-card border border-red-300 dark:border-red-500/50 text-slate-900 dark:text-white px-4 py-3 rounded-2xl text-sm flex items-center gap-3 shadow-xl">
+  <i class="fa-solid fa-check text-red-600 dark:text-red-400"></i><span id="toastMsg"></span>
 </div>
 
 <script>
-
-    const API =
-    "https://raw.githubusercontent.com/immeawq/blonderax-data/refs/heads/main/data.json";
-
-    async function fetchData(){
-
-        try{
-
-            const data =
-            await (await fetch(API)).json();
-
-            const {
-                site,
-                servers,
-                credits
-            } = data;
-
-            // SITE
-
-            document.title =
-            site.title;
-
-            document.getElementById("siteLogo").src =
-            site.logo;
-
-            document.getElementById("favicon").href =
-            site.favicon;
-
-            document.getElementById("shortcutIcon").href =
-            site.favicon;
-
-            document.getElementById("appleIcon").href =
-            site.favicon;
-
-            document.getElementById("discordBtn").href =
-            site.discord;
-
-            // SERVER
-
-            document.getElementById('serverGrid').innerHTML =
-            servers.map((s, i) => {
-
-                const isInStock =
-                s.status === 'Online';
-
-                const statusText =
-                isInStock ? 'In Stock' : 'Pre-Order';
-
-                const statusColor =
-                isInStock ? '#00ff88' : '#ffcc00';
-
-                return `
-
-                <div class="card"
-                style="animation-delay:${i * 0.1}s">
-
-                    <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;">
-
-                        <img
-                        src="${s.icon}"
-                        style="height:45px;object-fit:contain;">
-
-                        <span class="status"
-                        style="
-                        color:${statusColor};
-                        background:${statusColor}15;
-                        border:1px solid ${statusColor}30">
-
-                        ● ${statusText}
-
-                        </span>
-
-                    </div>
-
-                    <div style="
-                    margin:18px 0 10px;
-                    font-size:1.3rem;
-                    font-weight:800">
-
-                        ${s.name}
-
-                    </div>
-
-                    <div class="stock-box">
-
-                        <div style="
-                        font-size:10px;
-                        color:#999;
-                        letter-spacing:1px;
-                        margin-bottom:5px">
-
-                            คงเหลือปัจจุบัน
-
-                        </div>
-
-                        <div class="stock-value">
-
-                            ${s.stock}
-
-                        </div>
-
-                    </div>
-
-                    <div class="price-list">
-
-                        ${s.prices.map(p => `
-
-                        <div class="price-item">
-
-                            <div>
-
-                                <div style="
-                                font-weight:800;
-                                font-size:14px">
-
-                                    ${p.title}
-
-                                </div>
-
-                                <div style="
-                                font-size:11px;
-                                color:#666">
-
-                                    ${p.desc}
-
-                                </div>
-
-                            </div>
-
-                            <div class="price">
-
-                                ${p.price}
-
-                            </div>
-
-                        </div>
-
-                        `).join('')}
-
-                    </div>
-
-                </div>
-
-                `;
-
-            }).join('');
-
-            // CREDIT
-
-            document.getElementById('creditGrid').innerHTML =
-            credits.map(c => `
-
-                <div class="credit-card"
-                onclick="openImg('${c.image}')">
-
-                    <img
-                    src="${c.image}"
-                    loading="lazy">
-
-                    <div class="credit-overlay">
-
-                        <h4>${c.title || ''}</h4>
-
-                        <p style="
-                        font-size:10px;
-                        opacity:.7">
-
-                            ${c.desc || ''}
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            `).join('');
-
-        }
-
-        catch(e){
-
-            console.error("Error loading data:", e);
-
-        }
-
+/* =====================  แก้ค่าตรงนี้ได้เลย  =====================
+ * วางไฟล์รูป Blonderax.png ไว้โฟลเดอร์เดียวกับไฟล์ HTML นี้
+ * หากใช้ชื่อไฟล์อื่น (เช่น image_5307f5.jpg) หรือลิงก์ https:// ให้แก้ที่ logoUrl
+ * ================================================================= */
+const CONFIG = {
+  shopName: "Blonderax Shop",
+  headerSubtitle: "FiveM • เงินเขียว / OC",
+  logoUrl: "Blonderax.png",       // ใส่ชื่อไฟล์รูปในโฟลเดอร์เดียวกัน หรือลิงก์ https://
+  discordName: "𝐁𝐋𝐎𝐍𝐃𝐄𝐑𝐀𝐗 𝐒𝐇𝐎𝐏",
+  discordId: "1050018302392533033",
+  friendName: "blonderax",
+  profileUrl: "https://discord.com/users/1050018302392533033",
+  discordInvite: "https://discord.gg/ntD8ad7vG2",
+  sheetUrl: "https://docs.google.com/spreadsheets/d/1EzNLA3aYF0EOUw6S3fPe2NP0iL3_ZF_nr7NfHNQpUVo/gviz/tq?tqx=out:csv",
+  newestFirst: true,              // true = แสดงแถวใหม่ล่าสุดด้านบนสุด (กลับลำดับจากชีต)
+  openHour: 10,                   // เวลาเปิด (เวลาไทย 0–23)
+  closeHour: 23,                  // เวลาปิด (เวลาไทย 0–23)
+  creditsPerPage: 9,              // จำนวนการ์ดเครดิตที่แสดงต่อหน้า (9 = แถวละ 3 x 3 แถวบนจอคอม)
+  payments: ["พร้อมเพย์", "ทรูมันนี่"]
+};
+
+const pad2 = n => String(n).padStart(2, "0");
+const getHoursShort = () => `${pad2(CONFIG.openHour)}:00–${pad2(CONFIG.closeHour)}:00`;
+const getHoursText = () => `${getHoursShort()} น. ทุกวัน`;
+
+const getFAQ = () => [
+  ["สั่งซื้ออย่างไร", "เข้า Discord ของร้านแล้วเปิด Ticket หรือแชทหาร้านค้าโดยตรง สอบถามประเทศที่เปิดรับและเรทราคาล่าสุดจากแอดมินได้เลย"],
+  ["ชำระเงินได้ทางไหน และแอดมินตอบเวลาไหน", `รับ ${CONFIG.payments.join(" และ ")} แอดมินออนไลน์ ${getHoursText()} นอกเวลานี้ทิ้งข้อความไว้ได้ แอดมินจะตอบเมื่อเข้าเวลาทำการ`],
+  ["ต้องอัดคลิปอย่างไร", "อัดหน้าจอตั้งแต่ก่อนเริ่มรายการจนรายการจบ ให้เห็นการโอนและการรับเงินในเกมอย่างชัดเจน คลิปนี้คือหลักฐานเดียวสำหรับกรณีที่ไม่ใช่ความผิดของร้าน"],
+  ["ร้านชดเชยในกรณีไหน", "เฉพาะความผิดพลาดจากการทำงานของร้านโดยตรง เช่น โอนเงินไม่ครบ หรือส่งผิดคน กรณีบัญชีถูกแบนร้านไม่รับผิดชอบ"],
+  ["ซื้อแล้วมีโอกาสโดนแบนไหม", "มี การซื้อขายเงินในเกมเป็นการฝ่าฝืนกฎของเซิร์ฟเวอร์ FiveM ส่วนใหญ่ ผู้ซื้อต้องยอมรับความเสี่ยงนี้ก่อนทำรายการ"],
+  ["จะรู้ได้อย่างไรว่าเป็นแอดมินจริง", `แอดมินไม่เคยทักหาลูกค้าก่อน ตรวจ Discord ID ให้ตรงกับ ${CONFIG.discordId} ทุกครั้งก่อนโอน`]
+];
+/* ================================================================= */
+
+const el = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Day / Night Theme Toggle ---------- */
+function applyThemeUI(isDark) {
+  const btn = el("themeToggle");
+  const icon = el("themeIcon");
+  const label = el("themeLabel");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (isDark) {
+    btn.setAttribute("aria-label", "สลับเป็นโหมดกลางวัน");
+    btn.setAttribute("title", "สลับเป็นโหมดกลางวัน");
+    icon.className = "fa-solid fa-sun";
+    label.textContent = "กลางวัน";
+    if (metaTheme) metaTheme.setAttribute("content", "#070507");
+  } else {
+    btn.setAttribute("aria-label", "สลับเป็นโหมดกลางคืน");
+    btn.setAttribute("title", "สลับเป็นโหมดกลางคืน");
+    icon.className = "fa-solid fa-moon";
+    label.textContent = "กลางคืน";
+    if (metaTheme) metaTheme.setAttribute("content", "#faf6f6");
+  }
+}
+
+function toggleTheme() {
+  const nextIsDark = !document.documentElement.classList.contains("dark");
+  document.documentElement.classList.toggle("dark", nextIsDark);
+  try {
+    localStorage.setItem("blonderax-theme", nextIsDark ? "dark" : "light");
+  } catch (_) {}
+  applyThemeUI(nextIsDark);
+}
+
+// รับเฉพาะลิงก์ https และแปลงลิงก์ Google Drive เป็นรูปตรง (สำหรับสลิป)
+function safeImage(raw) {
+  const u = (raw || "").trim();
+  if (!u) return "";
+  let id = "";
+  const mFile = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/i);
+  const mQuery = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([\w-]+)/i);
+  if (mFile) id = mFile[1];
+  else if (mQuery) id = mQuery[1];
+  else if (/drive\.google\.com/i.test(u)) {
+    const mAny = u.match(/[?&]id=([\w-]+)/i);
+    if (mAny) id = mAny[1];
+  }
+  const out = id ? `https://lh3.googleusercontent.com/d/${id}` : u;
+  return /^https:\/\//i.test(out) ? out : "";
+}
+
+// สำหรับโลโก้ร้าน: รองรับทั้งชื่อไฟล์ในโฟลเดอร์เดียวกัน (เช่น Blonderax.png) และลิงก์ https://
+function resolveLogoUrl(raw) {
+  const u = (raw || "").trim();
+  if (!u) return "";
+  if (/^https:\/\//i.test(u)) return safeImage(u) || u;
+  if (/^[a-zA-Z0-9._\-/]+$/.test(u) && !u.includes("..")) return u;
+  return "";
+}
+
+let credits = [], creditFilter = "all", visible = [], currentPage = 1;
+let currentSlipUrl = "";
+let heroArtworkLoaded = false;
+let lightboxOpener = null;
+let lastFocusedEl = null;
+
+const CF_ON = "cf font-semibold bg-gradient-to-r from-red-600 to-rose-600 text-white border border-transparent shadow-md";
+const CF_OFF = "cf bg-white text-slate-600 border border-red-200/80 hover:bg-red-50 hover:text-red-700 dark:bg-obsidian-card dark:text-slate-300 dark:border-obsidian-border dark:hover:bg-red-950/50 dark:hover:text-white";
+
+function setupLogoImage(imgId, fallbackId, src, isHero = false) {
+  const img = el(imgId);
+  const fb = el(fallbackId);
+  if (!src) {
+    img.classList.add("hidden");
+    fb.classList.remove("hidden");
+    fb.classList.add("flex");
+    if (isHero) heroArtworkLoaded = false;
+    return;
+  }
+  img.onload = () => {
+    img.classList.remove("hidden");
+    fb.classList.add("hidden");
+    fb.classList.remove("flex");
+    if (isHero) heroArtworkLoaded = true;
+  };
+  img.onerror = () => {
+    img.classList.add("hidden");
+    fb.classList.remove("hidden");
+    fb.classList.add("flex");
+    if (isHero) heroArtworkLoaded = false;
+  };
+  img.src = src;
+}
+
+/* ---------- Bangkok live open/closed status ---------- */
+function isShopOpenNow() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Bangkok",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(new Date());
+  const h = Number(parts.find(p => p.type === "hour")?.value || 0) % 24;
+  const m = Number(parts.find(p => p.type === "minute")?.value || 0);
+  const nowMin = h * 60 + m;
+  const openMin = CONFIG.openHour * 60;
+  const closeMin = CONFIG.closeHour * 60;
+  return openMin <= closeMin
+    ? nowMin >= openMin && nowMin < closeMin
+    : nowMin >= openMin || nowMin < closeMin;
+}
+
+function updateShopStatus() {
+  const open = isShopOpenNow();
+  const hero = el("heroShopBadge");
+  const contactBadge = el("contactShopBadge");
+  if (open) {
+    hero.className = "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-50/95 dark:bg-emerald-950/50 backdrop-blur-md border border-emerald-200 dark:border-emerald-400/35 text-xs font-medium text-emerald-800 dark:text-emerald-200 mb-6 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.4)]";
+    hero.innerHTML = `<span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 dark:bg-emerald-400"></span></span><span>อยู่ในเวลาทำการ • ${esc(getHoursShort())} น. เวลาไทย</span>`;
+    contactBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30";
+    contactBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>เปิดทำการอยู่`;
+  } else {
+    hero.className = "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-50/95 dark:bg-amber-950/45 backdrop-blur-md border border-amber-200 dark:border-amber-400/35 text-xs font-medium text-amber-800 dark:text-amber-200 mb-6 shadow-[0_8px_24px_-12px_rgba(245,158,11,0.3)]";
+    hero.innerHTML = `<span class="inline-flex rounded-full h-2.5 w-2.5 bg-amber-500 dark:bg-amber-400"></span><span>นอกเวลาทำการ • ฝากข้อความได้ (เปิด ${esc(pad2(CONFIG.openHour))}:00 น.)</span>`;
+    contactBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-200 dark:border-amber-500/30";
+    contactBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400"></span>นอกเวลาทำการ`;
+  }
+}
+
+/* ---------- static sections ---------- */
+function renderStatic() {
+  document.title = CONFIG.shopName;
+
+  const logoSrc = resolveLogoUrl(CONFIG.logoUrl);
+  setupLogoImage("headerLogo", "headerLogoFallback", logoSrc);
+  setupLogoImage("heroArtworkImg", "heroArtworkFallback", logoSrc, true);
+  setupLogoImage("contactLogo", "contactLogoFallback", logoSrc);
+  setupLogoImage("footerLogo", "footerLogoFallback", logoSrc);
+
+  const parts = CONFIG.shopName.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    el("headerBrand").innerHTML = `${esc(parts.slice(0, -1).join(" "))} <span class="text-red-600 dark:text-red-400">${esc(parts[parts.length - 1])}</span>`;
+  } else {
+    el("headerBrand").textContent = CONFIG.shopName;
+  }
+  el("headerSubtitle").textContent = CONFIG.headerSubtitle;
+  el("footerBrand").textContent = CONFIG.shopName;
+
+  el("adminId").textContent = CONFIG.discordId;
+  el("friendName").textContent = CONFIG.friendName;
+  el("discordName").textContent = CONFIG.discordName;
+  el("hoursText").textContent = getHoursText();
+  el("payText").textContent = CONFIG.payments.join(" / ");
+  el("inviteLink").href = CONFIG.discordInvite;
+  el("profileLink").href = CONFIG.profileUrl;
+  el("orderDiscordBtn").href = CONFIG.discordInvite;
+  el("orderProfileBtn").href = CONFIG.profileUrl;
+  el("statHours").textContent = getHoursShort();
+  el("heroMetaLine").innerHTML = `<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-wallet text-red-600 dark:text-red-400"></i>รับชำระ ${esc(CONFIG.payments.join(" • "))}</span>`;
+
+  el("faqList").innerHTML = getFAQ().map(([q, a]) =>
+    `<details class="glass rounded-2xl"><summary class="flex items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-slate-900 dark:text-white"><span>${esc(q)}</span><i class="fa-solid fa-chevron-down chev text-red-500/80 dark:text-red-400/80"></i></summary><p class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${esc(a)}</p></details>`).join("");
+
+  applyThemeUI(document.documentElement.classList.contains("dark"));
+  updateShopStatus();
+}
+
+/* ---------- credits ---------- */
+function renderSkeleton() {
+  el("creditsEmpty").classList.add("hidden");
+  el("creditsPagination").classList.add("hidden");
+  el("creditsPagination").classList.remove("flex");
+  el("creditsGrid").innerHTML = Array.from({ length: 3 }, () => `
+    <div class="glass rounded-2xl p-5 animate-pulse space-y-4" aria-hidden="true">
+      <div class="flex justify-between"><div class="h-6 w-16 rounded-lg bg-red-100 dark:bg-zinc-800"></div><div class="h-4 w-20 rounded bg-red-100 dark:bg-zinc-800"></div></div>
+      <div class="h-16 rounded-xl bg-red-50 dark:bg-zinc-800/80"></div>
+      <div class="h-4 w-3/4 rounded bg-red-50 dark:bg-zinc-800/60"></div>
+      <div class="pt-3 border-t border-red-100 dark:border-obsidian-border flex justify-between"><div class="h-3 w-24 rounded bg-red-100 dark:bg-zinc-800"></div><div class="h-3 w-16 rounded bg-red-100 dark:bg-zinc-800"></div></div>
+    </div>`).join("");
+}
+
+function setEmpty(title, text, showRetry = false) {
+  el("emptyTitle").textContent = title;
+  el("emptyText").textContent = text;
+  el("retryCreditsBtn").classList.toggle("hidden", !showRetry);
+  el("creditsEmpty").classList.remove("hidden");
+}
+
+function buildPageItems(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = new Set([1, total]);
+  const start = current <= 3 ? 2 : current >= total - 2 ? total - 3 : current - 1;
+  const end = current <= 3 ? 4 : current >= total - 2 ? total - 1 : current + 1;
+  for (let p = start; p <= end; p++) {
+    if (p > 1 && p < total) pages.add(p);
+  }
+  const sorted = [...pages].sort((a, b) => a - b);
+  const items = [];
+  for (let i = 0; i < sorted.length; i++) {
+    if (i > 0) {
+      const gap = sorted[i] - sorted[i - 1];
+      if (gap === 2) items.push(sorted[i - 1] + 1);
+      else if (gap > 2) items.push("...");
+    }
+    items.push(sorted[i]);
+  }
+  return items;
+}
+
+function goToPage(page) {
+  const totalPages = Math.max(1, Math.ceil(visible.length / CONFIG.creditsPerPage));
+  const next = Math.min(Math.max(1, page), totalPages);
+  if (next === currentPage) return;
+  currentPage = next;
+  renderCredits();
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el("credits").scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+}
+
+function renderPagination(start, end, totalPages) {
+  const wrap = el("creditsPagination");
+  const nav = el("pageNav");
+  wrap.classList.remove("hidden");
+  wrap.classList.add("flex");
+
+  const rangeText = start + 1 === end ? `${end}` : `${start + 1}–${end}`;
+  el("creditsCount").textContent = totalPages > 1
+    ? `แสดงรายการที่ ${rangeText} จาก ${visible.length} รายการ • หน้า ${currentPage}/${totalPages}`
+    : `แสดง ${visible.length} รายการ`;
+
+  if (totalPages <= 1) {
+    nav.innerHTML = "";
+    nav.classList.add("hidden");
+    nav.classList.remove("flex");
+    return;
+  }
+
+  nav.classList.remove("hidden");
+  nav.classList.add("flex");
+
+  const btnBase = "min-w-[2.5rem] h-10 px-3 rounded-xl text-sm font-semibold transition-colors tabular-nums flex items-center justify-center border";
+  const btnOff = "bg-white border-red-200/80 text-slate-700 hover:bg-red-50 hover:text-red-700 dark:bg-obsidian-card dark:border-obsidian-border dark:text-slate-300 dark:hover:bg-red-950/50 dark:hover:text-white";
+  const btnOn = "bg-red-600 border-red-500 text-white font-bold shadow-md";
+  const btnDis = "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed dark:bg-[#0c0608] dark:border-obsidian-border/60 dark:text-zinc-600";
+
+  const prevHtml = `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""} aria-label="หน้าก่อนหน้า" class="${btnBase} ${currentPage === 1 ? btnDis : btnOff}"><i class="fa-solid fa-chevron-left text-xs"></i></button>`;
+  const pagesHtml = buildPageItems(currentPage, totalPages).map(item => {
+    if (item === "...") {
+      return `<span class="px-1.5 text-slate-400 dark:text-rose-200/50 select-none" aria-hidden="true">…</span>`;
+    }
+    const active = item === currentPage;
+    return `<button type="button" data-page="${item}" ${active ? 'aria-current="page"' : ""} aria-label="ไปหน้าที่ ${item}" class="${btnBase} ${active ? btnOn : btnOff}">${item}</button>`;
+  }).join("");
+  const nextHtml = `<button type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""} aria-label="หน้าถัดไป" class="${btnBase} ${currentPage === totalPages ? btnDis : btnOff}"><i class="fa-solid fa-chevron-right text-xs"></i></button>`;
+
+  nav.innerHTML = prevHtml + pagesHtml + nextHtml;
+}
+
+function renderCredits() {
+  const grid = el("creditsGrid");
+  el("creditsEmpty").classList.add("hidden");
+  visible = credits.filter(c => creditFilter === "all" || safeImage(c.slip));
+  document.querySelectorAll(".cf").forEach(b => b.className = (b.dataset.f === creditFilter ? CF_ON : CF_OFF) + " px-4 py-2 rounded-xl text-sm transition-colors");
+
+  if (!visible.length) {
+    grid.innerHTML = "";
+    el("creditsPagination").classList.add("hidden");
+    el("creditsPagination").classList.remove("flex");
+    if (credits.length) setEmpty("ยังไม่มีรายการที่มีสลิป", "ลองเลือก “ทั้งหมด” เพื่อดูเครดิตทั้งหมด", false);
+    return;
+  }
+
+  const perPage = Math.max(1, Number(CONFIG.creditsPerPage) || 9);
+  const totalPages = Math.max(1, Math.ceil(visible.length / perPage));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+
+  const start = (currentPage - 1) * perPage;
+  const end = Math.min(start + perPage, visible.length);
+  const list = visible.slice(start, end);
+
+  grid.innerHTML = list.map((c, i) => `
+    <button type="button" data-slip-index="${start + i}" class="glass rounded-2xl p-5 text-left flex flex-col justify-between hover:border-red-500/70 dark:hover:border-red-500/60 hover:-translate-y-0.5 transition-all duration-200">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/35 text-red-700 dark:text-red-300 font-mono font-bold text-xs tabular-nums">#${esc(c.id)}</span>
+          <span class="text-[11px] text-slate-500 dark:text-rose-200/65">${esc(c.date)}</span>
+        </div>
+        <div class="flex justify-between gap-3 bg-red-50/50 dark:bg-[#0c0608] border border-red-100 dark:border-obsidian-border rounded-xl p-3 mb-3 text-sm">
+          <div class="min-w-0"><div class="text-[11px] text-slate-500 dark:text-rose-200/65">ประเทศ</div><div class="font-bold text-red-700 dark:text-rose-200 truncate">${esc(c.server)}</div></div>
+          <div class="text-right shrink-0"><div class="text-[11px] text-slate-500 dark:text-rose-200/65">ยอด</div><div class="font-extrabold text-slate-900 dark:text-white tabular-nums">${esc(c.amount)}</div></div>
+        </div>
+        ${c.review ? `<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4 break-words">“${esc(c.review)}”</p>` : ""}
+      </div>
+      <div class="pt-3 border-t border-red-100 dark:border-obsidian-border flex justify-between items-center text-xs">
+        <span class="inline-flex items-center gap-1.5 text-slate-500 dark:text-rose-200/65">
+          ${safeImage(c.slip) ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>มีหลักฐานสลิป` : "ยังไม่มีสลิปแนบ"}
+        </span>
+        <span class="text-red-600 dark:text-red-400 font-semibold"><i class="fa-solid fa-receipt mr-1"></i>${safeImage(c.slip) ? "ดูสลิป" : "ดูรายละเอียด"}</span>
+      </div>
+    </button>`).join("");
+
+  renderPagination(start, end, totalPages);
+}
+
+function parseCSV(text) {
+  const clean = text.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [], val = "", q = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i], nx = clean[i + 1];
+    if (ch === '"') {
+      if (q && nx === '"') { val += '"'; i++; }
+      else q = !q;
+    } else if (ch === ',' && !q) {
+      row.push(val.trim()); val = "";
+    } else if ((ch === '\n' || ch === '\r') && !q) {
+      if (ch === '\r' && nx === '\n') i++;
+      row.push(val.trim());
+      if (row.some(c => c)) rows.push(row);
+      row = []; val = "";
+    } else {
+      val += ch;
+    }
+  }
+  if (val !== "" || row.length) {
+    row.push(val.trim());
+    if (row.some(c => c)) rows.push(row);
+  }
+  return rows;
+}
+
+async function loadCredits() {
+  const status = el("syncStatus");
+  status.classList.remove("hidden");
+  status.classList.add("inline-flex");
+  status.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400 dark:bg-red-500 inline-block animate-pulse"></span><span>กำลังโหลดเครดิต…</span>`;
+  renderSkeleton();
+
+  try {
+    const sheetId = (CONFIG.sheetUrl.match(/\/d\/([\w-]+)/) || [])[1];
+    const sep = CONFIG.sheetUrl.includes("?") ? "&" : "?";
+    const urls = [`${CONFIG.sheetUrl}${sep}t=${Date.now()}`];
+    if (sheetId) urls.push(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&t=${Date.now()}`);
+
+    let txt = "", lastErr = null;
+    for (const u of urls) {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const t = (await res.text()).replace(/^\uFEFF/, "").trim();
+        if (/^<(!doctype|html)/i.test(t)) throw new Error("Sheet is not publicly accessible");
+        txt = t;
+        break;
+      } catch (e) { lastErr = e; }
+    }
+    if (!txt) throw lastErr || new Error("Empty response");
+
+    const all = parseCSV(txt);
+    const head = (all[0] || []).map(h => h.replace(/^\uFEFF/, "").trim().toLowerCase());
+    const col = (name, fb) => { const i = head.indexOf(name); return i >= 0 ? i : fb; };
+    const ix = { id: col("id", 0), date: col("date", 1), server: col("server", 2), amount: col("amount", 3), review: col("review", 5), slip: col("slip_url", 6) };
+    const rows = all.slice(1);
+
+    credits = rows.map((c, i) => ({
+      id: c[ix.id] || String(i + 1),
+      date: c[ix.date] || "",
+      server: c[ix.server] || "-",
+      amount: c[ix.amount] || "-",
+      review: c[ix.review] || "",
+      slip: c[ix.slip] || ""
+    }));
+    if (CONFIG.newestFirst) credits.reverse();
+
+    currentPage = 1;
+    el("statCredits").textContent = credits.length;
+    if (!credits.length) {
+      el("creditsGrid").innerHTML = "";
+      status.classList.add("hidden");
+      status.classList.remove("inline-flex");
+      setEmpty("ยังไม่มีเครดิตในระบบ", "เมื่อมีรายการซื้อขายใหม่ ข้อมูลจะแสดงที่นี่อัตโนมัติ", true);
+      return;
     }
 
-    // CHANGE PAGE
+    status.classList.add("hidden");
+    status.classList.remove("inline-flex");
+    status.innerHTML = "";
+    renderCredits();
+  } catch (e) {
+    console.error("Failed to load credits:", e);
+    el("creditsGrid").innerHTML = "";
+    el("creditsPagination").classList.add("hidden");
+    el("creditsPagination").classList.remove("flex");
+    status.classList.remove("hidden");
+    status.classList.add("inline-flex");
+    status.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400 inline-block"></span><span class="text-amber-800 dark:text-amber-300">โหลดเครดิตไม่สำเร็จชั่วคราว</span>`;
+    el("statCredits").textContent = "–";
+    setEmpty("ยังโหลดเครดิตไม่ได้ในขณะนี้", `กรุณาลองกดโหลดใหม่อีกครั้ง หรือดูหลักฐานการซื้อขายได้ที่ห้องเครดิตใน Discord (แอดมิน ${CONFIG.friendName})`, true);
+  }
+}
 
-    function showPage(pageId, el){
+/* ---------- modals & lightbox ---------- */
+function showModal(id) {
+  lastFocusedEl = document.activeElement;
+  const m = el(id);
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+  document.body.style.overflow = "hidden";
+  const focusTarget = m.querySelector("button[data-close-modal], input, a");
+  if (focusTarget) focusTarget.focus();
+}
 
-        document.querySelectorAll('.page').forEach(page => {
+function closeModals() {
+  ["orderModal", "slipModal"].forEach(id => {
+    const m = el(id);
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  });
+  closeLightbox();
+  document.body.style.overflow = "";
+  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
+}
 
-            page.classList.remove('active');
+function openLightbox(url, altText = "ภาพขนาดเต็ม", opener = null) {
+  if (!url) return;
+  lightboxOpener = opener || document.activeElement;
+  const img = el("lightboxImg");
+  if (/^https:\/\//i.test(url)) img.referrerPolicy = "no-referrer";
+  else img.removeAttribute("referrerpolicy");
+  img.alt = altText;
+  img.src = url;
+  el("lightboxModal").classList.remove("hidden");
+  if (el("slipModal").classList.contains("hidden")) {
+    document.body.style.overflow = "hidden";
+  }
+  el("closeLightboxBtn").focus();
+}
 
-        });
+function closeLightbox() {
+  const lb = el("lightboxModal");
+  if (lb.classList.contains("hidden")) return;
+  lb.classList.add("hidden");
+  el("lightboxImg").removeAttribute("src");
+  if (el("orderModal").classList.contains("hidden") && el("slipModal").classList.contains("hidden")) {
+    document.body.style.overflow = "";
+  }
+  if (lightboxOpener && typeof lightboxOpener.focus === "function") {
+    lightboxOpener.focus();
+    lightboxOpener = null;
+  }
+}
 
-        document.getElementById(pageId)
-        .classList.add('active');
+function syncOrderLock() {
+  const unlocked = el("accept").checked;
+  const wrap = el("orderWrap");
+  wrap.classList.toggle("opacity-40", !unlocked);
+  wrap.classList.toggle("pointer-events-none", !unlocked);
+  if ("inert" in wrap) wrap.inert = !unlocked;
+  else {
+    wrap.toggleAttribute("inert", !unlocked);
+    wrap.querySelectorAll("a, button").forEach(node => { node.tabIndex = unlocked ? 0 : -1; });
+  }
+}
 
-        document.querySelectorAll('.nav-link').forEach(link => {
+function openOrder() {
+  el("accept").checked = false;
+  syncOrderLock();
+  showModal("orderModal");
+}
 
-            link.classList.remove('active');
+function openSlip(i) {
+  const c = visible[i];
+  if (!c) return;
+  el("slipTitle").textContent = `หลักฐานเครดิต #${c.id}`;
+  el("slipServer").textContent = c.server;
+  el("slipAmount").textContent = c.amount;
+  el("slipDate").textContent = c.date || "-";
+  el("slipReview").textContent = c.review ? `“${c.review}”` : "";
+  el("slipReviewWrap").classList.toggle("hidden", !c.review);
 
-        });
+  const box = el("slipVisual");
+  const zoomBar = el("slipZoomBar");
+  const url = safeImage(c.slip);
+  currentSlipUrl = url;
+  box.innerHTML = "";
+  zoomBar.classList.add("hidden");
+  zoomBar.classList.remove("flex");
 
-        el.classList.add('active');
+  if (url) {
+    const img = document.createElement("img");
+    img.referrerPolicy = "no-referrer";
+    img.src = url;
+    img.alt = `สลิปเครดิต #${c.id}`;
+    img.className = "w-full h-auto max-h-80 object-contain cursor-zoom-in mx-auto";
+    img.title = "คลิกเพื่อดูภาพขนาดเต็ม";
+    img.addEventListener("click", () => openLightbox(currentSlipUrl, `สลิปเครดิต #${c.id}`, el("openFullSlipBtn")));
+    img.onerror = () => {
+      currentSlipUrl = "";
+      zoomBar.classList.add("hidden");
+      zoomBar.classList.remove("flex");
+      box.innerHTML = '<div class="p-6 text-center text-xs text-red-600 dark:text-red-300">โหลดรูปไม่สำเร็จ ลิงก์อาจหมดอายุหรือยังไม่ได้แชร์เป็นสาธารณะ</div>';
+    };
+    box.appendChild(img);
+    el("openSlipNewTab").href = url;
+    zoomBar.classList.remove("hidden");
+    zoomBar.classList.add("flex");
+  } else {
+    box.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 dark:text-slate-400">รายการนี้ยังไม่มีรูปสลิปแนบ</div>';
+  }
+  showModal("slipModal");
+}
 
+/* ---------- misc ---------- */
+let tt;
+function toast(msg) {
+  el("toastMsg").textContent = msg;
+  el("toast").classList.remove("translate-y-20", "opacity-0");
+  clearTimeout(tt);
+  tt = setTimeout(() => el("toast").classList.add("translate-y-20", "opacity-0"), 3000);
+}
+
+function copyText(text, msg) {
+  const fallback = () => {
+    const t = document.createElement("textarea");
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+    toast(msg);
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast(msg)).catch(fallback);
+  else fallback();
+}
+
+function closeMobileMenu() {
+  el("mobileMenu").classList.add("hidden");
+  el("menuBtn").setAttribute("aria-expanded", "false");
+}
+
+/* ---------- rate calculator ---------- */
+const CALC_STORAGE_KEY = "blonderax-calc";
+const CALC_UNITS = {
+  "1": { short: "$", mult: 1 },
+  "K": { short: "K", mult: 1_000 },
+  "M": { short: "M", mult: 1_000_000 },
+  "B": { short: "B", mult: 1_000_000_000 }
+};
+const CALC_TAB_ON = "font-semibold bg-gradient-to-r from-red-600 to-rose-600 text-white border border-transparent shadow-md px-4 py-2 rounded-xl text-sm transition-colors";
+const CALC_TAB_OFF = "bg-white text-slate-600 border border-red-200/80 hover:bg-red-50 hover:text-red-700 dark:bg-obsidian-card dark:text-slate-300 dark:border-obsidian-border dark:hover:bg-red-950/50 dark:hover:text-white px-4 py-2 rounded-xl text-sm transition-colors";
+const CALC_DEFAULT_RATE_HINT = "ตัวอย่าง: M ละ 50 บาท ใส่ 50 ต่อ 1 M • 100K ละ 15 บาท ใส่ 15 ต่อ 100 K";
+
+let calcMode = "gameToThb";
+let calcSummaryText = "";
+
+function parseCalcNum(val) {
+  const cleaned = String(val ?? "").replace(/,/g, "").trim();
+  if (!cleaned) return null;
+  if (!/^\d*\.?\d+$/.test(cleaned)) return NaN;
+  const num = Number(cleaned);
+  return Number.isFinite(num) ? num : NaN;
+}
+
+function fmtBaht(n) {
+  if (!Number.isFinite(n) || Math.abs(n) < 1e-12) return "0";
+  if (Math.abs(n) < 0.01) {
+    return new Intl.NumberFormat("th-TH", { minimumFractionDigits: 0, maximumFractionDigits: 6 }).format(n);
+  }
+  const rounded = Math.round(n * 100) / 100;
+  const isInt = Math.abs(rounded - Math.round(rounded)) < 1e-9;
+  return new Intl.NumberFormat("th-TH", {
+    minimumFractionDigits: isInt ? 0 : 2,
+    maximumFractionDigits: isInt ? 0 : 2
+  }).format(rounded);
+}
+
+function fmtGame(n) {
+  if (!Number.isFinite(n) || Math.abs(n) < 1e-12) return "0";
+  const maxFrac = Math.abs(n) < 0.0001 ? 8 : 4;
+  return new Intl.NumberFormat("th-TH", { minimumFractionDigits: 0, maximumFractionDigits: maxFrac }).format(n);
+}
+
+function fmtRaw(n) {
+  if (!Number.isFinite(n) || Math.abs(n) < 1e-12) return "0";
+  const rounded = Math.round(n * 100) / 100;
+  return new Intl.NumberFormat("th-TH", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(rounded);
+}
+
+function fmtUnitLabel(val, unitKey) {
+  return unitKey === "1" ? `$${fmtRaw(val)}` : `${fmtGame(val)} ${CALC_UNITS[unitKey].short}`;
+}
+
+function saveCalcPrefs() {
+  try {
+    localStorage.setItem(CALC_STORAGE_KEY, JSON.stringify({
+      mode: calcMode,
+      rateBaht: el("calcRateBaht").value.trim(),
+      rateQty: el("calcRateQty").value.trim() || "1",
+      rateUnit: el("calcRateUnit").value,
+      gameUnit: el("calcGameUnit").value,
+      outputUnit: el("calcOutputUnit").value
+    }));
+  } catch (_) {}
+}
+
+function setCalcMode(mode, shouldSave = true) {
+  calcMode = mode === "thbToGame" ? "thbToGame" : "gameToThb";
+  const isGame = calcMode === "gameToThb";
+
+  el("calcModeGame").className = isGame ? CALC_TAB_ON : CALC_TAB_OFF;
+  el("calcModeGame").setAttribute("aria-selected", String(isGame));
+  el("calcModeThb").className = isGame ? CALC_TAB_OFF : CALC_TAB_ON;
+  el("calcModeThb").setAttribute("aria-selected", String(!isGame));
+
+  el("calcGameInputWrap").classList.toggle("hidden", !isGame);
+  el("calcThbInputWrap").classList.toggle("hidden", isGame);
+
+  el("calcAmountTitle").innerHTML = isGame
+    ? `<i class="fa-solid fa-calculator text-red-600 dark:text-red-400 mr-1.5"></i>จำนวนเงินที่ต้องการ`
+    : `<i class="fa-solid fa-calculator text-red-600 dark:text-red-400 mr-1.5"></i>งบที่มีและหน่วยที่ต้องการ`;
+  el("calcAmountHint").textContent = isGame
+    ? "รองรับทศนิยม เช่น 2.5 M หรือ 500 K"
+    : "กรอกจำนวนเงินบาทเพื่อคำนวณเงินในเกมที่ได้รับ";
+  el("calcResultLabel").textContent = isGame
+    ? "ยอดที่ต้องชำระโดยประมาณ"
+    : "เงินในเกมที่ได้รับโดยประมาณ";
+
+  if (shouldSave) saveCalcPrefs();
+  updateCalculator();
+}
+
+function updateCalculator() {
+  const rateBaht = parseCalcNum(el("calcRateBaht").value);
+  const rateQty = parseCalcNum(el("calcRateQty").value);
+  const rateUnitKey = el("calcRateUnit").value in CALC_UNITS ? el("calcRateUnit").value : "M";
+  const gameUnitKey = el("calcGameUnit").value in CALC_UNITS ? el("calcGameUnit").value : "M";
+  const outputUnitKey = el("calcOutputUnit").value in CALC_UNITS ? el("calcOutputUnit").value : "M";
+
+  const resultValEl = el("calcResultValue");
+  const resultUnitEl = el("calcResultUnit");
+  const resultDetailEl = el("calcResultDetail");
+  const rateHintEl = el("calcRateHint");
+  const copyBtn = el("calcCopyBtn");
+
+  calcSummaryText = "";
+  copyBtn.disabled = true;
+
+  const isGame = calcMode === "gameToThb";
+  resultUnitEl.textContent = isGame ? "บาท" : (outputUnitKey === "1" ? "$" : CALC_UNITS[outputUnitKey].short);
+
+  if (rateBaht === null) {
+    rateHintEl.textContent = CALC_DEFAULT_RATE_HINT;
+    resultValEl.textContent = "–";
+    resultDetailEl.textContent = "กรอกเรทเงินและจำนวนเพื่อคำนวณอัตโนมัติ";
+    return;
+  }
+
+  if (Number.isNaN(rateBaht) || rateBaht <= 0 || rateQty === null || Number.isNaN(rateQty) || rateQty <= 0) {
+    rateHintEl.textContent = "กรุณาใส่ตัวเลขเรทเงินและจำนวนต่อหน่วยให้มากกว่า 0";
+    resultValEl.textContent = "–";
+    resultDetailEl.textContent = "ตรวจสอบค่าเรทเงินด้านบนอีกครั้ง";
+    return;
+  }
+
+  const rateGameUnits = rateQty * CALC_UNITS[rateUnitKey].mult;
+  const bahtPer1M = (rateBaht * 1_000_000) / rateGameUnits;
+  const gamePer1Baht = rateGameUnits / rateBaht;
+  const eqPart = gamePer1Baht >= 0.01
+    ? `1 บาท = ${fmtRaw(gamePer1Baht)} $`
+    : `1 $ = ${fmtBaht(rateBaht / rateGameUnits)} บาท`;
+  rateHintEl.textContent = `เทียบเท่า: 1 M = ${fmtBaht(bahtPer1M)} บาท • ${eqPart}`;
+
+  const rateLabel = `${fmtBaht(rateBaht)} บาท / ${fmtUnitLabel(rateQty, rateUnitKey)}`;
+
+  if (isGame) {
+    const gameAmt = parseCalcNum(el("calcGameAmount").value);
+    if (gameAmt === null) {
+      resultValEl.textContent = "–";
+      resultDetailEl.textContent = "กรอกจำนวนเงินในเกมเพื่อดูราคาบาท";
+      return;
+    }
+    if (Number.isNaN(gameAmt) || gameAmt < 0) {
+      resultValEl.textContent = "–";
+      resultDetailEl.textContent = "กรุณาใส่จำนวนเงินเป็นตัวเลขที่ถูกต้อง";
+      return;
     }
 
-    // POPUP
-
-    function openImg(src){
-
-        document.getElementById('pi').src = src;
-
-        document.getElementById('p')
-        .classList.add('active');
-
+    const totalGameUnits = gameAmt * CALC_UNITS[gameUnitKey].mult;
+    const totalBaht = (totalGameUnits * rateBaht) / rateGameUnits;
+    const bahtStr = fmtBaht(totalBaht);
+    resultValEl.textContent = bahtStr;
+    resultUnitEl.textContent = "บาท";
+    resultDetailEl.textContent = `เทียบเท่า $${fmtRaw(totalGameUnits)} • เรท ${rateLabel}`;
+    calcSummaryText = `คำนวณยอด: เงินในเกม ${fmtUnitLabel(gameAmt, gameUnitKey)} = ${bahtStr} บาท (เรท ${rateLabel})`;
+    copyBtn.disabled = false;
+  } else {
+    const thbAmt = parseCalcNum(el("calcThbAmount").value);
+    if (thbAmt === null) {
+      resultValEl.textContent = "–";
+      resultDetailEl.textContent = "กรอกจำนวนเงินบาทเพื่อดูเงินในเกมที่ได้รับ";
+      return;
+    }
+    if (Number.isNaN(thbAmt) || thbAmt < 0) {
+      resultValEl.textContent = "–";
+      resultDetailEl.textContent = "กรุณาใส่จำนวนเงินบาทเป็นตัวเลขที่ถูกต้อง";
+      return;
     }
 
-    fetchData();
+    const totalGameUnits = (thbAmt * rateGameUnits) / rateBaht;
+    const outVal = totalGameUnits / CALC_UNITS[outputUnitKey].mult;
+    const outStr = fmtGame(outVal);
+    const outUnitText = outputUnitKey === "1" ? "$" : CALC_UNITS[outputUnitKey].short;
+    resultValEl.textContent = outStr;
+    resultUnitEl.textContent = outUnitText;
+    resultDetailEl.textContent = `เทียบเท่า $${fmtRaw(totalGameUnits)} • เรท ${rateLabel}`;
+    calcSummaryText = `คำนวณยอด: งบ ${fmtBaht(thbAmt)} บาท = ${fmtUnitLabel(outVal, outputUnitKey)} (เรท ${rateLabel})`;
+    copyBtn.disabled = false;
+  }
+}
 
+function resetCalculator() {
+  el("calcRateBaht").value = "";
+  el("calcRateQty").value = "1";
+  el("calcRateUnit").value = "M";
+  el("calcGameAmount").value = "";
+  el("calcGameUnit").value = "M";
+  el("calcThbAmount").value = "";
+  el("calcOutputUnit").value = "M";
+  try { localStorage.removeItem(CALC_STORAGE_KEY); } catch (_) {}
+  updateCalculator();
+}
+
+function initCalculator() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CALC_STORAGE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      if (typeof saved.rateBaht === "string") el("calcRateBaht").value = saved.rateBaht;
+      if (typeof saved.rateQty === "string" && saved.rateQty) el("calcRateQty").value = saved.rateQty;
+      if (saved.rateUnit in CALC_UNITS) el("calcRateUnit").value = saved.rateUnit;
+      if (saved.gameUnit in CALC_UNITS) el("calcGameUnit").value = saved.gameUnit;
+      if (saved.outputUnit in CALC_UNITS) el("calcOutputUnit").value = saved.outputUnit;
+      if (saved.mode === "thbToGame") calcMode = "thbToGame";
+    }
+  } catch (_) {}
+
+  el("calcModeGame").addEventListener("click", () => setCalcMode("gameToThb"));
+  el("calcModeThb").addEventListener("click", () => setCalcMode("thbToGame"));
+  ["calcRateBaht", "calcRateQty"].forEach(id =>
+    el(id).addEventListener("input", () => { saveCalcPrefs(); updateCalculator(); })
+  );
+  ["calcRateUnit", "calcGameUnit", "calcOutputUnit"].forEach(id =>
+    el(id).addEventListener("change", () => { saveCalcPrefs(); updateCalculator(); })
+  );
+  ["calcGameAmount", "calcThbAmount"].forEach(id =>
+    el(id).addEventListener("input", updateCalculator)
+  );
+  el("calcCopyBtn").addEventListener("click", () => {
+    if (calcSummaryText) copyText(calcSummaryText, "คัดลอกสรุปยอดแล้ว");
+  });
+  el("calcResetBtn").addEventListener("click", resetCalculator);
+
+  setCalcMode(calcMode, false);
+}
+
+/* ---------- events ---------- */
+el("themeToggle").addEventListener("click", toggleTheme);
+document.querySelectorAll("[data-open-order]").forEach(btn =>
+  btn.addEventListener("click", openOrder)
+);
+document.querySelectorAll("[data-close-modal]").forEach(btn =>
+  btn.addEventListener("click", closeModals)
+);
+el("copyIdBtn").addEventListener("click", () => copyText(CONFIG.discordId, "คัดลอก Discord ID แล้ว"));
+el("copyFriendBtn").addEventListener("click", () => copyText(CONFIG.friendName, "คัดลอกชื่อเพิ่มเพื่อนแล้ว"));
+el("heroArtworkBtn").addEventListener("click", () => {
+  if (!heroArtworkLoaded) return;
+  openLightbox(resolveLogoUrl(CONFIG.logoUrl), `${CONFIG.shopName} Artwork`, el("heroArtworkBtn"));
+});
+el("openFullSlipBtn").addEventListener("click", () => openLightbox(currentSlipUrl, "สลิปเครดิตขนาดเต็ม", el("openFullSlipBtn")));
+el("closeLightboxBtn").addEventListener("click", closeLightbox);
+el("retryCreditsBtn").addEventListener("click", loadCredits);
+
+el("creditsGrid").addEventListener("click", e => {
+  const card = e.target.closest("[data-slip-index]");
+  if (card) openSlip(Number(card.dataset.slipIndex));
+});
+
+el("accept").addEventListener("change", syncOrderLock);
+el("menuBtn").addEventListener("click", () => {
+  const m = el("mobileMenu");
+  const isHidden = m.classList.toggle("hidden");
+  el("menuBtn").setAttribute("aria-expanded", String(!isHidden));
+});
+document.querySelectorAll("#mobileMenu a").forEach(a => a.addEventListener("click", closeMobileMenu));
+document.querySelectorAll(".cf").forEach(b => b.addEventListener("click", () => {
+  creditFilter = b.dataset.f;
+  currentPage = 1;
+  renderCredits();
+}));
+el("pageNav").addEventListener("click", e => {
+  const btn = e.target.closest("[data-page]");
+  if (!btn || btn.disabled) return;
+  goToPage(Number(btn.dataset.page));
+});
+
+window.addEventListener("click", e => {
+  if (e.target.id === "lightboxModal" || e.target.id === "lightboxBackdrop") closeLightbox();
+  else if (e.target.id === "orderModal" || e.target.id === "slipModal") closeModals();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!el("lightboxModal").classList.contains("hidden")) {
+    closeLightbox();
+  } else if (!el("orderModal").classList.contains("hidden") || !el("slipModal").classList.contains("hidden")) {
+    closeModals();
+  } else if (!el("mobileMenu").classList.contains("hidden")) {
+    closeMobileMenu();
+  }
+});
+
+renderStatic();
+initCalculator();
+document.querySelectorAll(".cf").forEach(b => b.className = (b.dataset.f === "all" ? CF_ON : CF_OFF) + " px-4 py-2 rounded-xl text-sm transition-colors");
+loadCredits();
+setInterval(updateShopStatus, 60000);
 </script>
-
 </body>
 </html>
