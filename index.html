@@ -12,11 +12,6 @@
 <meta property="og:locale" content="th_TH">
 <meta property="og:title" content="Blonderax Shop">
 <meta property="og:description" content="ดูเครดิตลูกค้าและหลักฐานการซื้อขาย สอบถามประเทศและเรทราคาล่าสุดผ่าน Ticket ใน Discord เท่านั้น">
-<!-- หากอัปขึ้นเว็บจริงและมีลิงก์รูปปก ให้นำเครื่องหมายคอมเมนต์ออกและใส่ URL จริง
-<meta property="og:url" content="https://example.com/">
-<meta property="og:image" content="https://example.com/Blonderax.png">
-<meta name="twitter:card" content="summary_large_image">
--->
 
 <!-- Favicon โทนดำ–แดงเข้ากับแบรนด์ Blonderax -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%237f1d1d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d0608'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' font-weight='900' fill='%23ef4444'%3EB%3C/text%3E%3C/svg%3E">
@@ -150,12 +145,213 @@ html.dark .art-frame{
 }
 :focus-visible{outline:2px solid #dc2626;outline-offset:2px}
 html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===================== FESTIVAL THEMES ===================== */
+/* 1. New Year (ปีใหม่: ทอง-น้ำเงินเข้ม) */
+html[data-festival="newyear"] body{
+  background:#faf8f0;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(217,119,6,.16),transparent 44%),
+    radial-gradient(circle at 12% 38%,rgba(234,179,8,.10),transparent 44%);
+}
+html.dark[data-festival="newyear"] body{
+  background:#070812;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(245,158,11,.22),transparent 44%),
+    radial-gradient(circle at 12% 32%,rgba(30,58,138,.30),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(234,179,8,.10),transparent 45%);
+}
+html[data-festival="newyear"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 42% at 75% 42%,rgba(245,158,11,.20),transparent 72%),radial-gradient(ellipse 48% 36% at 22% 18%,rgba(59,130,246,.10),transparent 70%);
+}
+html.dark[data-festival="newyear"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 46% at 76% 44%,rgba(251,191,36,.26),transparent 72%),radial-gradient(ellipse 44% 40% at 22% 20%,rgba(37,99,235,.22),transparent 70%);
+}
+html[data-festival="newyear"] .art-frame{
+  background:linear-gradient(145deg,rgba(251,191,36,.8),rgba(15,23,42,.95) 45%,rgba(253,224,71,.4));
+  box-shadow:0 26px 60px -22px rgba(217,119,6,.45),0 0 50px -16px rgba(251,191,36,.42);
+}
+
+/* 2. Valentine's Day (วาเลนไทน์: ชมพู-โรส) */
+html[data-festival="valentine"] body{
+  background:#fff5f7;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(244,63,94,.14),transparent 44%),
+    radial-gradient(circle at 12% 38%,rgba(236,72,153,.10),transparent 44%);
+}
+html.dark[data-festival="valentine"] body{
+  background:#0f060c;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(244,63,94,.24),transparent 44%),
+    radial-gradient(circle at 12% 32%,rgba(190,24,93,.24),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(236,72,153,.12),transparent 45%);
+}
+html[data-festival="valentine"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 42% at 75% 42%,rgba(236,72,153,.18),transparent 72%),radial-gradient(ellipse 48% 36% at 22% 18%,rgba(244,63,94,.12),transparent 70%);
+}
+html[data-festival="valentine"] .art-frame{
+  background:linear-gradient(145deg,rgba(244,114,182,.85),rgba(31,10,24,.95) 45%,rgba(251,113,133,.5));
+  box-shadow:0 26px 60px -22px rgba(236,72,153,.45),0 0 55px -16px rgba(244,114,182,.45);
+}
+
+/* 3. Chinese New Year (ตรุษจีน: แดงสด-ทอง) */
+html[data-festival="cny"] body{
+  background:#fdf3f0;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(220,38,38,.16),transparent 44%),
+    radial-gradient(circle at 12% 38%,rgba(234,179,8,.14),transparent 44%);
+}
+html.dark[data-festival="cny"] body{
+  background:#120404;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(220,38,38,.32),transparent 44%),
+    radial-gradient(circle at 12% 32%,rgba(217,119,6,.24),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(153,27,27,.18),transparent 45%);
+}
+html[data-festival="cny"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 42% at 75% 42%,rgba(220,38,38,.25),transparent 72%),radial-gradient(ellipse 48% 36% at 22% 18%,rgba(245,158,11,.18),transparent 70%);
+}
+html[data-festival="cny"] .art-frame{
+  background:linear-gradient(145deg,rgba(250,204,21,.85),rgba(69,10,10,.95) 45%,rgba(239,68,68,.75));
+  box-shadow:0 26px 60px -22px rgba(220,38,38,.55),0 0 55px -16px rgba(250,204,21,.45);
+}
+
+/* 4. Songkran (สงกรานต์: ฟ้าสดใส-เทอร์ควอยซ์) */
+html[data-festival="songkran"] body{
+  background:#f0faff;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(14,165,233,.16),transparent 44%),
+    radial-gradient(circle at 12% 38%,rgba(20,184,166,.12),transparent 44%);
+}
+html.dark[data-festival="songkran"] body{
+  background:#040d14;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(14,165,233,.24),transparent 44%),
+    radial-gradient(circle at 12% 32%,rgba(20,184,166,.22),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(56,189,248,.12),transparent 45%);
+}
+html[data-festival="songkran"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 42% at 75% 42%,rgba(14,165,233,.22),transparent 72%),radial-gradient(ellipse 48% 36% at 22% 18%,rgba(45,212,191,.16),transparent 70%);
+}
+html[data-festival="songkran"] .art-frame{
+  background:linear-gradient(145deg,rgba(56,189,248,.85),rgba(8,25,38,.95) 45%,rgba(45,212,191,.6));
+  box-shadow:0 26px 60px -22px rgba(14,165,233,.45),0 0 55px -16px rgba(45,212,191,.40);
+}
+
+/* 5. Halloween (ฮาโลวีน: ส้ม-ม่วงเข้ม) */
+html[data-festival="halloween"] body{
+  background:#fcf5ef;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(234,88,12,.14),transparent 44%),
+    radial-gradient(circle at 12% 38%,rgba(126,34,206,.10),transparent 44%);
+}
+html.dark[data-festival="halloween"] body{
+  background:#0a0610;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(249,115,22,.24),transparent 44%),
+    radial-gradient(circle at 12% 32%,rgba(147,51,234,.24),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(234,88,12,.10),transparent 45%);
+}
+html[data-festival="halloween"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 42% at 75% 42%,rgba(249,115,22,.22),transparent 72%),radial-gradient(ellipse 48% 36% at 22% 18%,rgba(168,85,247,.16),transparent 70%);
+}
+html[data-festival="halloween"] .art-frame{
+  background:linear-gradient(145deg,rgba(249,115,22,.85),rgba(20,10,30,.95) 45%,rgba(168,85,247,.6));
+  box-shadow:0 26px 60px -22px rgba(249,115,22,.45),0 0 55px -16px rgba(168,85,247,.42);
+}
+
+/* 6. Loy Krathong (ลอยกระทง: น้ำเงินราตรี-ทองอบอุ่น) */
+html[data-festival="loykrathong"] body{
+  background:#f2f5fa;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(245,158,11,.15),transparent 44%),
+    radial-gradient(circle at 12% 38%,rgba(37,99,235,.10),transparent 44%);
+}
+html.dark[data-festival="loykrathong"] body{
+  background:#050814;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(245,158,11,.24),transparent 44%),
+    radial-gradient(circle at 12% 32%,rgba(30,64,175,.32),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(217,119,6,.14),transparent 45%);
+}
+html[data-festival="loykrathong"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 42% at 75% 42%,rgba(251,191,36,.22),transparent 72%),radial-gradient(ellipse 48% 36% at 22% 18%,rgba(59,130,246,.16),transparent 70%);
+}
+html[data-festival="loykrathong"] .art-frame{
+  background:linear-gradient(145deg,rgba(251,191,36,.85),rgba(10,18,45,.95) 45%,rgba(245,158,11,.55));
+  box-shadow:0 26px 60px -22px rgba(245,158,11,.45),0 0 55px -16px rgba(59,130,246,.35);
+}
+
+/* 7. Christmas (คริสต์มาส: แดง-เขียวสน-ทอง) */
+html[data-festival="christmas"] body{
+  background:#f4faf6;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(220,38,38,.12),transparent 44%),
+    radial-gradient(circle at 12% 38%,rgba(22,163,74,.14),transparent 44%);
+}
+html.dark[data-festival="christmas"] body{
+  background:#050c08;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(220,38,38,.22),transparent 44%),
+    radial-gradient(circle at 12% 32%,rgba(21,128,61,.28),transparent 46%),
+    radial-gradient(circle at 50% 85%,rgba(234,179,8,.10),transparent 45%);
+}
+html[data-festival="christmas"] .hero-spotlight{
+  background:radial-gradient(ellipse 46% 42% at 75% 42%,rgba(22,163,74,.20),transparent 72%),radial-gradient(ellipse 48% 36% at 22% 18%,rgba(220,38,38,.18),transparent 70%);
+}
+html[data-festival="christmas"] .art-frame{
+  background:linear-gradient(145deg,rgba(239,68,68,.8),rgba(8,26,16,.95) 45%,rgba(34,197,94,.65));
+  box-shadow:0 26px 60px -22px rgba(22,163,74,.45),0 0 55px -16px rgba(239,68,68,.40);
+}
+
+/* Festival Particles Layer */
+#festivalEffects{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:30;
+}
+.fx-item{
+  position:fixed;
+  top:-40px;
+  user-select:none;
+  pointer-events:none;
+  will-change:transform,opacity;
+  animation-name:fxFall;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+.fx-item.fx-rise{
+  top:auto;
+  bottom:-45px;
+  animation-name:fxRise;
+}
+@keyframes fxFall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+  10%{opacity:var(--fx-op,0.8)}
+  90%{opacity:var(--fx-op,0.8)}
+  100%{transform:translate3d(var(--fx-drift,30px),110vh,0) rotate(var(--fx-rot,180deg));opacity:0}
+}
+@keyframes fxRise{
+  0%{transform:translate3d(0,5vh,0) scale(.9);opacity:0}
+  12%{opacity:var(--fx-op,0.85)}
+  85%{opacity:var(--fx-op,0.85)}
+  100%{transform:translate3d(var(--fx-drift,25px),-115vh,0) scale(1.08);opacity:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  #festivalEffects{display:none!important}
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-<!-- แบนเนอร์แจ้งเตือน (จุดหลักจุดที่ 1) -->
+<!-- เลเยอร์เอฟเฟกต์ตกแต่งเทศกาล (ไม่บังการกดปุ่ม) -->
+<div id="festivalEffects" aria-hidden="true"></div>
+
+<!-- แบนเนอร์แจ้งเตือน -->
 <div class="bg-red-50 dark:bg-red-950/60 border-b border-red-200 dark:border-red-500/30 py-2 px-4 text-center text-xs sm:text-sm text-red-900 dark:text-amber-200">
   เว็บนี้ <strong>ไม่มีการสั่งซื้อหรือชำระเงินใดๆ ทั้งสิ้น</strong> ต้องเปิด Ticket ใน Discord หรือสั่งผ่านแชทร้านค้าเท่านั้น • <a href="#policy" class="underline font-semibold text-red-950 dark:text-white hover:text-red-600 dark:hover:text-red-300">อ่านเงื่อนไขก่อนสั่งซื้อ</a>
 </div>
@@ -205,10 +401,9 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
   <div class="relative z-10 max-w-6xl mx-auto px-4">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-      <!-- Artwork Showcase (บนมือถืออยู่บนสุดพอดีตา / บนคอมอยู่ฝั่งขวา) -->
+      <!-- Artwork Showcase -->
       <div class="lg:col-span-5 lg:order-2 flex justify-center">
         <button type="button" id="heroArtworkBtn" aria-label="กดเพื่อขยายดูรูป Blonderax Shop" class="art-frame group relative w-full max-w-[240px] sm:max-w-[300px] lg:max-w-[400px] p-[2px] rounded-[2rem] transition-all duration-300 hover:-translate-y-1 cursor-zoom-in">
-          <!-- มุมกรอบสไตล์เกมมิ่ง -->
           <span class="pointer-events-none hidden sm:block absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-red-500/80 rounded-tl-2xl" aria-hidden="true"></span>
           <span class="pointer-events-none hidden sm:block absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-red-500/80 rounded-br-2xl" aria-hidden="true"></span>
 
@@ -220,7 +415,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
               <div class="text-xs text-rose-200/75 mt-1">วางไฟล์รูป Blonderax.png ในโฟลเดอร์เดียวกัน</div>
             </div>
 
-            <!-- ป้ายเล็กด้านบนขวา & เงาขอบล่างเบา ๆ -->
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 via-black/20 to-transparent" aria-hidden="true"></div>
             <div class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-red-500/40 text-[10px] font-bold tracking-wider text-rose-100 uppercase">
               <i class="fa-solid fa-fire text-red-500 mr-1"></i>Official
@@ -234,12 +428,14 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
 
       <!-- Content Column -->
       <div class="lg:col-span-7 lg:order-1 text-center lg:text-left">
-        <!-- Live Status Pill -->
-        <div id="heroShopBadge" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-obsidian-card/90 backdrop-blur-md border border-red-200/80 dark:border-red-500/30 text-xs font-medium text-slate-700 dark:text-slate-300 mb-6 shadow-md">
-          <span class="w-2 h-2 rounded-full bg-slate-400"></span><span>กำลังเช็กเวลาทำการ…</span>
+        <!-- Live Status Pill + Festival Badge -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6">
+          <div id="heroShopBadge" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-obsidian-card/90 backdrop-blur-md border border-red-200/80 dark:border-red-500/30 text-xs font-medium text-slate-700 dark:text-slate-300 shadow-md">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span><span>กำลังเช็กเวลาทำการ…</span>
+          </div>
+          <div id="festivalBadge" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-obsidian-card/90 backdrop-blur-md border border-amber-300/70 dark:border-amber-400/40 text-xs font-semibold text-slate-800 dark:text-amber-200 shadow-md"></div>
         </div>
 
-        <!-- Headline & Subline (คุมระยะบรรทัดกันสระไทยชนกัน) -->
         <h1 class="mb-8">
           <span class="block text-[1.7rem] sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.45] sm:whitespace-nowrap">
             <span class="whitespace-nowrap">ขาย<span class="inline-block py-0.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-500 dark:from-red-400 dark:via-rose-400 dark:to-amber-200 bg-clip-text text-transparent">เงินเขียว FiveM</span></span> <span class="whitespace-nowrap">ราคาถูก</span>
@@ -249,7 +445,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
           </span>
         </h1>
 
-        <!-- Balanced CTA Pair -->
         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
           <button type="button" data-open-order class="hero-cta-glow group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white font-bold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110">
             <i class="fa-brands fa-discord text-lg transition-transform duration-200 group-hover:scale-110"></i>
@@ -262,7 +457,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
           </a>
         </div>
 
-        <!-- Unified Glass Stats Dock -->
         <div class="relative max-w-xl mx-auto lg:mx-0 mt-10 rounded-3xl glass-dock backdrop-blur-md overflow-hidden">
           <div class="h-px w-full bg-gradient-to-r from-transparent via-red-500/70 to-transparent" aria-hidden="true"></div>
           <div class="grid grid-cols-2 divide-x divide-red-100 dark:divide-red-950/80">
@@ -287,7 +481,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
           </div>
         </div>
 
-        <!-- Subtle Payment Micro-line -->
         <p id="heroMetaLine" class="mt-5 text-xs text-slate-500 dark:text-rose-200/70 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1"></p>
       </div>
     </div>
@@ -297,7 +490,7 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
 <!-- CREDITS -->
 <section id="credits" class="py-14 border-t border-red-100 dark:border-obsidian-border/80 scroll-mt-20">
   <div class="max-w-6xl mx-auto px-4">
-<div class="max-w-2xl mx-auto text-center mb-10">
+    <div class="max-w-2xl mx-auto text-center mb-10">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">เครดิตลูกค้า</h2>
       <div id="syncStatus" class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-obsidian-card border border-red-200 dark:border-obsidian-border text-xs text-slate-500 dark:text-slate-400">กำลังโหลดเครดิต…</div>
     </div>
@@ -324,7 +517,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
     </div>
 
     <div class="glass rounded-3xl p-5 sm:p-8 space-y-6">
-      <!-- Mode Toggle -->
       <div class="flex flex-wrap justify-center gap-2" role="tablist" aria-label="โหมดการคำนวณ">
         <button type="button" id="calcModeGame" role="tab" aria-selected="true" class="px-4 py-2 rounded-xl text-sm transition-colors">
           <i class="fa-solid fa-coins mr-1.5"></i>เงินในเกม → ราคาบาท
@@ -334,9 +526,7 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
         </button>
       </div>
 
-      <!-- Inputs Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <!-- Custom Rate -->
         <div class="rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border p-4 sm:p-5 space-y-3 flex flex-col">
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-sliders text-red-600 dark:text-red-400 mr-1.5"></i>ตั้งเรทเงินเอง</span>
@@ -369,14 +559,12 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
           <p id="calcRateHint" class="text-[11px] text-slate-500 dark:text-rose-200/65 leading-relaxed mt-auto">ตัวอย่าง: M ละ 50 บาท ใส่ 50 ต่อ 1 M • 100K ละ 15 บาท ใส่ 15 ต่อ 100 K</p>
         </div>
 
-        <!-- Amount Input -->
         <div class="rounded-2xl bg-red-50/50 dark:bg-[#0d0709] border border-red-100 dark:border-obsidian-border p-4 sm:p-5 space-y-3 flex flex-col">
           <div class="flex items-center justify-between gap-2">
             <span id="calcAmountTitle" class="text-sm font-bold text-slate-900 dark:text-white"><i class="fa-solid fa-calculator text-red-600 dark:text-red-400 mr-1.5"></i>จำนวนเงินที่ต้องการ</span>
             <span id="calcAmountSub" class="text-[11px] text-slate-500 dark:text-rose-200/65">เลือกหน่วยได้เอง</span>
           </div>
 
-          <!-- Mode A: Game -> THB -->
           <div id="calcGameInputWrap" class="space-y-3">
             <div>
               <label for="calcGameAmount" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">จำนวนเงินในเกม</label>
@@ -395,7 +583,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
             </div>
           </div>
 
-          <!-- Mode B: THB -> Game -->
           <div id="calcThbInputWrap" class="hidden space-y-3">
             <div>
               <label for="calcThbAmount" class="block text-xs text-slate-500 dark:text-rose-200/70 mb-1">งบเงินบาท (บาท)</label>
@@ -418,7 +605,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
         </div>
       </div>
 
-      <!-- Result Panel -->
       <div aria-live="polite" class="rounded-2xl bg-gradient-to-br from-red-50 via-white to-rose-50 dark:from-[#1e0b10] dark:via-[#12080b] dark:to-[#0d0507] border border-red-200 dark:border-red-500/35 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="min-w-0">
           <div id="calcResultLabel" class="text-xs font-medium text-slate-500 dark:text-rose-200/70 mb-1">ยอดที่ต้องชำระโดยประมาณ</div>
@@ -500,7 +686,6 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
       </div>
 
       <div class="space-y-3">
-        <!-- Shop Official Identity Header Card -->
         <div class="p-4 rounded-2xl bg-gradient-to-br from-red-50 via-white to-rose-50 dark:from-[#1e0b10] dark:via-[#12080b] dark:to-[#0d0507] border border-red-200 dark:border-red-500/35 flex items-center gap-3.5">
           <div class="w-14 h-14 shrink-0 rounded-2xl overflow-hidden ring-2 ring-red-500/50 shadow-[0_0_20px_-6px_rgba(220,38,38,0.65)] bg-obsidian-bg flex items-center justify-center">
             <img id="contactLogo" alt="Blonderax Shop" class="w-full h-full object-cover">
@@ -536,7 +721,7 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
   </div>
 </section>
 
-<!-- FAQ (ล่างสุดใต้ขั้นตอนสั่งซื้อ) -->
+<!-- FAQ -->
 <section id="faq" class="py-14 border-t border-red-100 dark:border-obsidian-border/80 scroll-mt-20">
   <div class="max-w-3xl mx-auto px-4">
     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6">คำถามที่พบบ่อย</h2>
@@ -544,7 +729,7 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
   </div>
 </section>
 
-<!-- Footer (จุดหลักจุดที่ 3) -->
+<!-- Footer -->
 <footer class="border-t border-red-100 dark:border-obsidian-border bg-white/85 dark:bg-[#050304] py-7 mt-auto">
   <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-rose-200/65">
     <div class="flex items-center gap-2.5">
@@ -558,7 +743,7 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
   </div>
 </footer>
 
-<!-- ORDER MODAL (จุดหลักจุดที่ 2) -->
+<!-- ORDER MODAL -->
 <div id="orderModal" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-4 bg-black/65 dark:bg-black/85 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
   <div class="relative max-w-lg w-full bg-white dark:bg-obsidian-card border border-red-300 dark:border-red-500/45 rounded-3xl overflow-hidden shadow-2xl my-6 sm:my-8">
     <div class="flex items-center justify-between px-6 py-4 border-b border-red-100 dark:border-obsidian-border bg-red-50/70 dark:bg-[#0c0608]">
@@ -615,7 +800,7 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
   </div>
 </div>
 
-<!-- FULLSCREEN LIGHTBOX (ใช้ดูได้ทั้งรูปสลิปและรูป Blonderax ขนาดเต็ม) -->
+<!-- FULLSCREEN LIGHTBOX -->
 <div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-black/95 overflow-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="ดูรูปขนาดเต็ม">
   <button type="button" id="closeLightboxBtn" aria-label="ปิดภาพขนาดเต็ม" class="fixed top-4 right-4 z-10 w-10 h-10 rounded-xl bg-zinc-900/90 border border-red-500/40 text-white hover:bg-red-600/40 transition-colors"><i class="fa-solid fa-xmark"></i></button>
   <div id="lightboxBackdrop" class="min-h-full flex items-start sm:items-center justify-center pt-10 pb-6">
@@ -629,24 +814,23 @@ html.dark :focus-visible{outline:2px solid #ff4d5a;outline-offset:2px}
 </div>
 
 <script>
-/* =====================  แก้ค่าตรงนี้ได้เลย  =====================
- * วางไฟล์รูป Blonderax.png ไว้โฟลเดอร์เดียวกับไฟล์ HTML นี้
- * หากใช้ชื่อไฟล์อื่น (เช่น image_5307f5.jpg) หรือลิงก์ https:// ให้แก้ที่ logoUrl
- * ================================================================= */
+/* =====================  แก้ค่าตรงนี้ได้เลย  ===================== */
+const FESTIVAL_ENABLED = true; // true = เปิดเปลี่ยนธีมอัตโนมัติตามเทศกาล, false = ปิด
+
 const CONFIG = {
   shopName: "Blonderax Shop",
   headerSubtitle: "FiveM • เงินเขียว / OC",
-  logoUrl: "Blonderax.png",       // ใส่ชื่อไฟล์รูปในโฟลเดอร์เดียวกัน หรือลิงก์ https://
+  logoUrl: "Blonderax.png",
   discordName: "𝐁𝐋𝐎𝐍𝐃𝐄𝐑𝐀𝐗 𝐒𝐇𝐎𝐏",
   discordId: "1050018302392533033",
   friendName: "blonderax",
   profileUrl: "https://discord.com/users/1050018302392533033",
   discordInvite: "https://discord.gg/ntD8ad7vG2",
   sheetUrl: "https://docs.google.com/spreadsheets/d/1EzNLA3aYF0EOUw6S3fPe2NP0iL3_ZF_nr7NfHNQpUVo/gviz/tq?tqx=out:csv",
-  newestFirst: true,              // true = แสดงแถวใหม่ล่าสุดด้านบนสุด (กลับลำดับจากชีต)
-  openHour: 10,                   // เวลาเปิด (เวลาไทย 0–23)
-  closeHour: 23,                  // เวลาปิด (เวลาไทย 0–23)
-  creditsPerPage: 9,              // จำนวนการ์ดเครดิตที่แสดงต่อหน้า (9 = แถวละ 3 x 3 แถวบนจอคอม)
+  newestFirst: true,
+  openHour: 10,
+  closeHour: 23,
+  creditsPerPage: 9,
   payments: ["พร้อมเพย์", "ทรูมันนี่"]
 };
 
@@ -662,10 +846,158 @@ const getFAQ = () => [
   ["ซื้อแล้วมีโอกาสโดนแบนไหม", "มี การซื้อขายเงินในเกมเป็นการฝ่าฝืนกฎของเซิร์ฟเวอร์ FiveM ส่วนใหญ่ ผู้ซื้อต้องยอมรับความเสี่ยงนี้ก่อนทำรายการ"],
   ["จะรู้ได้อย่างไรว่าเป็นแอดมินจริง", `แอดมินไม่เคยทักหาลูกค้าก่อน ตรวจ Discord ID ให้ตรงกับ ${CONFIG.discordId} ทุกครั้งก่อนโอน`]
 ];
-/* ================================================================= */
 
 const el = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =====================  ระบบเทศกาลอัตโนมัติ (7 เทศกาล)  ===================== */
+const FESTIVAL_META = {
+  newyear: {
+    label: "🎉 สวัสดีปีใหม่",
+    items: ["✨", "🎊", "🎉", "⭐", "🥂"],
+    mode: "fall", count: 22, minDur: 7, maxDur: 13, minSize: 14, maxSize: 22
+  },
+  valentine: {
+    label: "💖 Happy Valentine's Day",
+    items: ["❤️", "💖", "💕", "💗", "🌹"],
+    mode: "rise", count: 18, minDur: 8, maxDur: 15, minSize: 14, maxSize: 22
+  },
+  cny: {
+    label: "🧧 สุขสันต์วันตรุษจีน",
+    items: ["🏮", "🧧", "✨", "🪙", "🌸"],
+    mode: "fall", count: 18, minDur: 8, maxDur: 14, minSize: 16, maxSize: 24
+  },
+  songkran: {
+    label: "💦 สุขสันต์วันสงกรานต์",
+    items: ["💧", "💦", "🫧", "🌸", "✨"],
+    mode: "fall", count: 22, minDur: 6, maxDur: 12, minSize: 14, maxSize: 22
+  },
+  halloween: {
+    label: "🎃 Happy Halloween",
+    items: ["🎃", "🦇", "👻", "🕸️", "✨"],
+    mode: "fall", count: 16, minDur: 9, maxDur: 16, minSize: 16, maxSize: 24
+  },
+  loykrathong: {
+    label: "🏮 สุขสันต์วันลอยกระทง",
+    items: ["🏮", "✨", "🌕", "🪔", "🪷"],
+    mode: "rise", count: 16, minDur: 10, maxDur: 18, minSize: 16, maxSize: 24
+  },
+  christmas: {
+    label: "🎄 Merry Christmas",
+    items: ["❄️", "🎄", "✨", "🎁", "⛄"],
+    mode: "fall", count: 24, minDur: 7, maxDur: 14, minSize: 14, maxSize: 22
+  }
+};
+
+// ตารางวันสำคัญตามปฏิทินจันทรคติ (YYYY-MM-DD) สำหรับปี 2025–2030
+const LUNAR_DATES = {
+  cny: ["2025-01-29", "2026-02-17", "2027-02-06", "2028-01-26", "2029-02-13", "2030-02-03"],
+  loykrathong: ["2025-11-05", "2026-11-24", "2027-11-13", "2028-11-01", "2029-11-20", "2030-11-09"]
+};
+
+function getBangkokDateParts() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Bangkok",
+    year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const y = Number(parts.find(p => p.type === "year")?.value || 2026);
+  const m = Number(parts.find(p => p.type === "month")?.value || 1);
+  const d = Number(parts.find(p => p.type === "day")?.value || 1);
+  return { y, m, d };
+}
+
+function isWithinLunarWindow(key, y, m, d, beforeDays, afterDays) {
+  const list = LUNAR_DATES[key] || [];
+  const today = Date.UTC(y, m - 1, d);
+  for (const iso of list) {
+    const [ly, lm, ld] = iso.split("-").map(Number);
+    const target = Date.UTC(ly, lm - 1, ld);
+    const diffDays = (today - target) / 86400000;
+    if (diffDays >= -beforeDays && diffDays <= afterDays) return true;
+  }
+  return false;
+}
+
+function detectFestival() {
+  if (!FESTIVAL_ENABLED) return null;
+
+  // รองรับการทดสอบผ่าน URL เช่น ?festival=christmas
+  const param = new URLSearchParams(window.location.search).get("festival");
+  if (param && param.toLowerCase() === "none") return null;
+  if (param && FESTIVAL_META[param.toLowerCase()]) return param.toLowerCase();
+
+  const { y, m, d } = getBangkokDateParts();
+  const md = m * 100 + d;
+
+  // เทศกาลวันที่ตายตัว
+  if (md >= 1228 || md <= 105) return "newyear";
+  if (md >= 1220 && md <= 1227) return "christmas";
+  if (md >= 1025 && md <= 1031) return "halloween";
+  if (md >= 412 && md <= 416) return "songkran";
+  if (md >= 210 && md <= 215) return "valentine";
+
+  // เทศกาลจันทรคติ (ตรุษจีน: ก่อน 2 วัน หลัง 3 วัน / ลอยกระทง: ก่อน 2 วัน หลัง 1 วัน)
+  if (isWithinLunarWindow("cny", y, m, d, 2, 3)) return "cny";
+  if (isWithinLunarWindow("loykrathong", y, m, d, 2, 1)) return "loykrathong";
+
+  return null;
+}
+
+function applyFestivalTheme() {
+  const key = detectFestival();
+  const fx = el("festivalEffects");
+  const badge = el("festivalBadge");
+
+  if (!key || !FESTIVAL_META[key]) {
+    document.documentElement.removeAttribute("data-festival");
+    if (fx) fx.innerHTML = "";
+    if (badge) { badge.classList.add("hidden"); badge.classList.remove("inline-flex"); }
+    return;
+  }
+
+  const meta = FESTIVAL_META[key];
+  document.documentElement.setAttribute("data-festival", key);
+
+  if (badge) {
+    badge.textContent = meta.label;
+    badge.classList.remove("hidden");
+    badge.classList.add("inline-flex");
+  }
+
+  if (!fx) return;
+  fx.innerHTML = "";
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return;
+
+  const isMobile = window.innerWidth < 640;
+  const total = isMobile ? Math.max(8, Math.floor(meta.count * 0.55)) : meta.count;
+  const frag = document.createDocumentFragment();
+
+  for (let i = 0; i < total; i++) {
+    const span = document.createElement("span");
+    span.className = "fx-item" + (meta.mode === "rise" ? " fx-rise" : "");
+    span.textContent = meta.items[Math.floor(Math.random() * meta.items.length)];
+
+    const left = Math.random() * 100;
+    const size = meta.minSize + Math.random() * (meta.maxSize - meta.minSize);
+    const dur = meta.minDur + Math.random() * (meta.maxDur - meta.minDur);
+    const delay = -Math.random() * dur;
+    const drift = (Math.random() * 70 - 35).toFixed(1) + "px";
+    const rot = (Math.random() * 320 - 160).toFixed(0) + "deg";
+    const op = (0.45 + Math.random() * 0.4).toFixed(2);
+
+    span.style.left = left.toFixed(2) + "vw";
+    span.style.fontSize = size.toFixed(1) + "px";
+    span.style.animationDuration = dur.toFixed(2) + "s";
+    span.style.animationDelay = delay.toFixed(2) + "s";
+    span.style.setProperty("--fx-drift", drift);
+    span.style.setProperty("--fx-rot", rot);
+    span.style.setProperty("--fx-op", op);
+
+    frag.appendChild(span);
+  }
+  fx.appendChild(frag);
+}
 
 /* ---------- Day / Night Theme Toggle ---------- */
 function applyThemeUI(isDark) {
@@ -697,7 +1029,6 @@ function toggleTheme() {
   applyThemeUI(nextIsDark);
 }
 
-// รับเฉพาะลิงก์ https และแปลงลิงก์ Google Drive เป็นรูปตรง (สำหรับสลิป)
 function safeImage(raw) {
   const u = (raw || "").trim();
   if (!u) return "";
@@ -714,7 +1045,6 @@ function safeImage(raw) {
   return /^https:\/\//i.test(out) ? out : "";
 }
 
-// สำหรับโลโก้ร้าน: รองรับทั้งชื่อไฟล์ในโฟลเดอร์เดียวกัน (เช่น Blonderax.png) และลิงก์ https://
 function resolveLogoUrl(raw) {
   const u = (raw || "").trim();
   if (!u) return "";
@@ -757,7 +1087,6 @@ function setupLogoImage(imgId, fallbackId, src, isHero = false) {
   img.src = src;
 }
 
-/* ---------- Bangkok live open/closed status ---------- */
 function isShopOpenNow() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Bangkok",
@@ -780,19 +1109,18 @@ function updateShopStatus() {
   const hero = el("heroShopBadge");
   const contactBadge = el("contactShopBadge");
   if (open) {
-    hero.className = "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-50/95 dark:bg-emerald-950/50 backdrop-blur-md border border-emerald-200 dark:border-emerald-400/35 text-xs font-medium text-emerald-800 dark:text-emerald-200 mb-6 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.4)]";
+    hero.className = "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-50/95 dark:bg-emerald-950/50 backdrop-blur-md border border-emerald-200 dark:border-emerald-400/35 text-xs font-medium text-emerald-800 dark:text-emerald-200 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.4)]";
     hero.innerHTML = `<span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 dark:bg-emerald-400"></span></span><span>อยู่ในเวลาทำการ • ${esc(getHoursShort())} น. เวลาไทย</span>`;
     contactBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30";
     contactBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>เปิดทำการอยู่`;
   } else {
-    hero.className = "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-50/95 dark:bg-amber-950/45 backdrop-blur-md border border-amber-200 dark:border-amber-400/35 text-xs font-medium text-amber-800 dark:text-amber-200 mb-6 shadow-[0_8px_24px_-12px_rgba(245,158,11,0.3)]";
+    hero.className = "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-50/95 dark:bg-amber-950/45 backdrop-blur-md border border-amber-200 dark:border-amber-400/35 text-xs font-medium text-amber-800 dark:text-amber-200 shadow-[0_8px_24px_-12px_rgba(245,158,11,0.3)]";
     hero.innerHTML = `<span class="inline-flex rounded-full h-2.5 w-2.5 bg-amber-500 dark:bg-amber-400"></span><span>นอกเวลาทำการ • ฝากข้อความได้ (เปิด ${esc(pad2(CONFIG.openHour))}:00 น.)</span>`;
     contactBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-200 dark:border-amber-500/30";
     contactBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400"></span>นอกเวลาทำการ`;
   }
 }
 
-/* ---------- static sections ---------- */
 function renderStatic() {
   document.title = CONFIG.shopName;
 
@@ -827,10 +1155,10 @@ function renderStatic() {
     `<details class="glass rounded-2xl"><summary class="flex items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-slate-900 dark:text-white"><span>${esc(q)}</span><i class="fa-solid fa-chevron-down chev text-red-500/80 dark:text-red-400/80"></i></summary><p class="px-5 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${esc(a)}</p></details>`).join("");
 
   applyThemeUI(document.documentElement.classList.contains("dark"));
+  applyFestivalTheme();
   updateShopStatus();
 }
 
-/* ---------- credits ---------- */
 function renderSkeleton() {
   el("creditsEmpty").classList.add("hidden");
   el("creditsPagination").classList.add("hidden");
@@ -1064,7 +1392,6 @@ async function loadCredits() {
   }
 }
 
-/* ---------- modals & lightbox ---------- */
 function showModal(id) {
   lastFocusedEl = document.activeElement;
   const m = el(id);
@@ -1178,7 +1505,6 @@ function openSlip(i) {
   showModal("slipModal");
 }
 
-/* ---------- misc ---------- */
 let tt;
 function toast(msg) {
   el("toastMsg").textContent = msg;
@@ -1206,7 +1532,6 @@ function closeMobileMenu() {
   el("menuBtn").setAttribute("aria-expanded", "false");
 }
 
-/* ---------- rate calculator ---------- */
 const CALC_STORAGE_KEY = "blonderax-calc";
 const CALC_UNITS = {
   "1": { short: "$", mult: 1 },
@@ -1430,7 +1755,6 @@ function initCalculator() {
   setCalcMode(calcMode, false);
 }
 
-/* ---------- events ---------- */
 el("themeToggle").addEventListener("click", toggleTheme);
 document.querySelectorAll("[data-open-order]").forEach(btn =>
   btn.addEventListener("click", openOrder)
